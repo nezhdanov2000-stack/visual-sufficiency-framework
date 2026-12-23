@@ -2,6 +2,14 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Page limit of the journal: appendices moved to Online Resource 1
+
+Source: the Linux thread's summary of the journal's submission guidelines (read from the desktop; the page text itself was not seen in this thread): 25 pages including references, tables and figures; supplementary files allowed as "Online Resource"; numbered citations; a "Statements and Declarations" block; LaTeX sources without subfolders.
+
+Done: the six appendices of `paper/main_readable.tex` are now `paper/online_resource_1.tex` (sections S1-S6, tables S1-S4); the article refers to them as "Online Resource 1". `check_numbers.py` reads both files (126 found, 0 missing). The article is 26 pages in the present `article` class (was 31), the Online Resource 5 pages.
+
+Not done: the Russian version still carries the appendices inside the paper. The article is still one page over the limit in this class, and its length in the Springer class is unknown until the template is available; the next cuts (tables of the fixed grid of floors, the n80 table, the two-large-tables table) wait for that count. The abstract and Introduction were not touched. Numbered citations, DOI links, flattening `tables/` and the figure rules also wait for the template.
+
 ## 2026-12-23 Decision (Gleb): target journal is the Journal of Intelligent Information Systems (Springer); backup Advances in Data Analysis and Classification
 
 Gleb's priorities, in their words on a call: journal level first, then speed of review and realistic chances; open access is secondary; budget at most about USD 1000-1200.

@@ -143,6 +143,10 @@ def num(cell: str) -> int:
 
 def run(tex_path: Path) -> int:
     tex = tex_path.read_text(encoding="utf-8")
+    # the appendices live in Online Resource 1; their numbers are checked with the article's
+    online = tex_path.with_name("online_resource_1.tex")
+    if tex_path.name == "main_readable.tex" and online.exists():
+        tex += "\n" + online.read_text(encoding="utf-8")
     ck = Checker(tex)
     pw = read_csv(RESULTS / "pairwise_partial.csv")
     obs = [r for r in pw if r["selection"] == "purity"]

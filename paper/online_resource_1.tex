@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{natbib}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\ds}[1]{\texttt{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+
+\usepackage{xr}
+\externaldocument{main_readable}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Online Resource 1\\[4pt]{\Large Certified Free Rules: the interactive tool, ablations, exact packing, computational cost and per-configuration tables}}
+\author{Gleb Nezhdanov \quad Thinzar Aung Win\\[3pt]
+\normalsize Stamford International University, Bangkok, Thailand}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Section, theorem and table numbers without the prefix S refer to the article.
+
+
+\section{The interactive tool and what its display contains}\label{app:display}
+
+The tool draws the winning schema of each size as a lattice with one mark per occupied cell, whether or not the cell is a centre. The size of a mark is the cell's number of rows; its colour is the cell's share of the target in three zones (at or below the base rate, between the base rate and $\tau$, at or above $\tau$). A partial centre is drawn as a line or plate through its member cells and is listed beside the lattice with its conditions, count, share and an exact binomial interval. Moving $\tau$ reruns the search. Under certified selection only cells that pass the family threshold are centres, so the centres shown after the floor is moved carry the guarantee of Theorem~\ref{thm:cert} with no further correction.
+
+Further views show every scored schema of one size by coverage and number of centres; the coverage of the best schema at every whole-percent floor; the cells of the winning schemas as a filterable rule list; for each centre, other descriptions that select the same or nearly the same rows; and a screen of the columns alone, computed before a target is chosen.
+
+Table~\ref{tab:properties} sets the content of the outputs side by side. These are properties read off the definitions, not measurements of how well people read them. A three-dimensional lattice hides marks behind marks and encodes counts as sizes, which are read less accurately than printed numbers; a tree prints the count and the share in every leaf.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{What each output contains. ``Free rules'': conjunctions of at most four conditions; ``tree'': a depth-4 tree, greedy or optimal.}\label{tab:properties}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\toprule
+& lattice (this paper) & free rules & tree & SSD++ list\\
+\midrule
+Purity floor $\tau$ is a parameter of the search & yes & yes & no (CART); through class weights (optimal) & no\\
+Certificate after the search, on all rows & yes & yes & no & no\\
+Certificate holds when $\tau$ is moved afterwards & yes & yes & -- & --\\
+Rows outside the selected groups are shown & yes, per cell of the schema & no & yes, per leaf & as one default rule\\
+Selected groups are disjoint & yes & only if imposed & yes & yes (ordered)\\
+Columns the description can name & at most 4 & grows with the budget & up to 15 & grows with the list\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ablations: capacity rule and size floor}\label{app:ablation}
+
+We varied the capacity divisor ($N_{\mathrm{train}}/5$, $/10$, $/20$, no merging) and the size floor $m\in\{1,5,20\}$ on eight tables at $B=32$.
+
+\paragraph{The capacity rule is inert on seven of the eight tables.} Coverage changes by at most $0.1$ points. On \ds{car}, a full factorial design of 1\,728 rows at the capacity ceiling, every change loses coverage ($-7.1$ points with a looser rule or none, $-8.6$ with a tighter one), for the full grid and partial centres alike. The rule is a display constraint, not a tuning knob that favours the method.
+
+\paragraph{The size floor matters, and most for the freer descriptions.} From $m=1$ to $m=20$ disjoint rules lose $4.6$ points of coverage and raise the share of splits whose held-out purity reaches $\tau$ from 77 to 91\,\%. Partial centres lose $3.7$ points (85 to 87\,\%); the full grid loses $3.0$ (94 to 83\,\%). Conditions spent at $B=32$ fall from 29 to 14 for rules and from 25 to 13 for partial centres.
+
+\section{Exact packing}\label{app:packing}
+
+Two selections are heuristics: the disjoint packing of partial centres within a schema, and the budgeted greedy over free disjoint rules. We solved both as integer programs (maximise the positives covered, subject to the budget and to at most one chosen candidate per training row) over the same candidates and folds, on the eight tables where this is affordable: 540 (configuration, split, budget) instances, all solved to proven optimality.
+\begin{itemize}
+\item Under certified selection the greedy is within $0.01$ points of the optimum on average for partial centres (largest gap $1.4$) and within $0.07$ for disjoint rules (largest $6.8$).
+\item Under observed-purity selection the mean gap is $0.6$ points for partial centres and $1.0$ for disjoint rules, with the largest gaps (12 points) on the two breast-cancer tables at $B=32$, $m=1$.
+\end{itemize}
+The greedy costs partial centres less than it costs free rules, so the exact gap between the two methods is slightly larger than the reported one ($0.7$ against $0.3$ points on average over these instances), not smaller. What remains of the price of one grid belongs to the grid, not to the packing.
+
+\section{Computational cost}\label{app:cost}
+
+Selection time per split, on one core: $7.3$\,s for the full grid and $8.4$\,s for partial centres on \ds{adult} ($N=48\,842$, $M=12$); $5.9$ and $9.8$\,s on \ds{chess} ($M=36$, 58\,905 schemas of size four); $2.2$ and $9.6$\,s on \ds{mushroom}; under one second on every table with $M\le20$ and $N\le8\,000$. The partial search enumerates no new cells; its extra cost is the disjoint packing. Free rules cost the same as the grid, and the tree is fastest. SSD++ is the outlier: on \ds{adult} a fit took between 80\,s and 15\,h per split under certified selection (median under two minutes).
+
+\section{Method comparisons on the two large recorded tables}\label{app:large}
+
+On \ds{fars} and \ds{shuttle} (Section~\ref{sec:reach}) the picture is that of the main study.
+\begin{itemize}
+\item \emph{Certified selection} (36 informative comparisons, after Holm): partial centres are better than the full grid in 9 and never worse; against free disjoint rules they tie in 30, win 4 and lose 2.
+\item \emph{Observed-purity selection} (21 informative configurations, 93 comparisons): partial centres beat the full grid in 40 and never lose; against free disjoint rules they tie in 73, win 8 and lose 12.
+\item \emph{Coverage against methods without a certificate} ($|t|\ge2$): under certified selection partial centres beat the optimal tree in 19 comparisons and lose 3, beat SSD++ in all 36 and the filtered WRAcc list in 16 without a loss; under observed-purity selection the counts are 77 and 2, 87 and 0, 65 and 0.
+\item \emph{Net coverage}: at $B=32$ the optimal tree is ahead of partial centres on 6 of the 7 certified configurations ($2.3$ points on average) and on 20 of the 21 observed-purity ones ($5.9$ points). SSD++ is ahead on 17 of the 21 observed-purity configurations ($2.1$ points) and behind on 5 of the 7 certified ones.
+\end{itemize}
+On \ds{fars} the optimal-tree solver stopped at its time limit in 43\,\% of the observed-purity fits on average (10\,\% under certified selection), so there it is the best tree found, not a proven optimum.
+
+\section{Per-configuration tables}\label{app:tables}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Family certificate against the exploratory/holdout split on the same folds: held-out coverage (points) at $B=32$ and, for partial centres, the share of splits ($\ge\tau$) whose held-out union purity reaches $\tau$. ``--'': no method reaches 1\,\% held-out coverage under that rule.}\label{tab:split}
+\input{tables/split_B32}
+\end{table}
+
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Held-out coverage (cov) and net coverage (net), in points, of the union of selected groups at $B=32$ for every informative configuration. Net coverage is negative when the union is below $\tau$ on the held-out rows.}\label{tab:net}
+\input{tables/net_B32}
+\end{table}
+
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Optimal tree (DL8.5, weights $1:\tau/(1-\tau)$) against partial centres and the coverage-tuned CART at $B=32$: held-out coverage and net coverage in points, the paired mark of partial centres against the optimal tree, and the share of splits on which a fit hit the time limit.}\label{tab:treeopt}
+\input{tables/tree_opt_B32}
+\end{table}
+
+\end{document}

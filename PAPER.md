@@ -58,4 +58,5 @@ composite targets) is not used by the paper; `README.md` describes it.
 | Figure 2 | hand-drawn TikZ, `paper/fig_mechanism.tex` | - |
 | every number in the text against the results | `python experiments/check_numbers.py` | exits non-zero on any drift |
 | PDF | `cd paper && pdflatex main_readable && bibtex main_readable && pdflatex main_readable && pdflatex main_readable` | `paper/main_readable.pdf` |
+| Online Resource 1 (the former appendices; reads `main_readable.aux` through `xr`, so build the article first) | `cd paper && pdflatex online_resource_1 && pdflatex online_resource_1` | `paper/online_resource_1.pdf` |
 | PDF, Russian (uses `fontspec`, so XeLaTeX) | `cd paper && xelatex main_readable_ru && bibtex main_readable_ru && xelatex main_readable_ru && xelatex main_readable_ru` | `paper/main_readable_ru.pdf` |
