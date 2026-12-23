@@ -754,6 +754,24 @@ def run(tex_path: Path) -> int:
             if not any(int(r["cells_uniform"]) or int(r["cells_weighted"]) for r in nz):
                 ck.expect("weighted: noise", rf"On {thin(len(nz))} tables of pure noise .*? neither certificate certifies a cell")
 
+    # --- optimal tree on the fixed grid of floors (Section 6.3; Online Resource 1, Section S14) ---
+    gpath = RESULTS / "grid_tree_summary.csv"
+    if gpath.exists():
+        gt = {(r["selection"], r["tau"]): r for r in read_csv(gpath)}
+        pur = [gt[("purity", "0.7")], gt[("purity", "0.9")]]
+        cer = [gt[("certified", "0.7")], gt[("certified", "0.9")]]
+        tot = lambda rows, col: sum(int(r[col]) for r in rows)  # noqa: E731
+        ck.expect("grid tree: tables", rf"repeated on the fixed grid on {pur[0]['tables']} tables")
+        ck.expect("grid tree: purity coverage",
+                  rf"cover more than the tree on {tot(pur, 'coverage_partial_higher')} of the "
+                  rf"{tot(pur, 'informative')} informative configurations and less on {tot(pur, 'coverage_tree_higher')}")
+        ck.expect("grid tree: purity net",
+                  rf"ahead on {pur[0]['net_tree_higher']} of {pur[0]['informative']} configurations at \$\\tau=0.7\$ "
+                  rf"and behind on {pur[1]['net_partial_higher']} of {pur[1]['informative']} at \$\\tau=0.9\$")
+        ck.expect("grid tree: certified coverage",
+                  rf"the tree covers more on {tot(cer, 'coverage_tree_higher')} of the {tot(cer, 'informative')} "
+                  rf"informative configurations")
+
     return ck.report()
 
 

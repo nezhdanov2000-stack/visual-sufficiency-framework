@@ -41,6 +41,12 @@ thyroid_recurrence,Yes,0.7,1,5,4,certified,tree,4,0.8235,0.0393,0.9799,25,1.0,0.
 thyroid_recurrence,Yes,0.7,1,5,4,certified,tree,8,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,entropy-None-depth1-leaf2,0.543
 thyroid_recurrence,Yes,0.7,1,5,4,certified,tree,16,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,entropy-None-depth1-leaf2,0.543
 thyroid_recurrence,Yes,0.7,1,5,4,certified,tree,32,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,entropy-None-depth1-leaf2,0.543
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,1,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,2,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,4,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,8,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,16,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
+thyroid_recurrence,Yes,0.7,1,5,4,certified,tree_opt,32,0.8235,0.0393,0.9799,25,1.0,0.7806,0.0407,1.0,1.0,0.824,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,0.927
 thyroid_recurrence,Yes,0.9,1,5,4,certified,vsf,1,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,1.327
 thyroid_recurrence,Yes,0.9,1,5,4,certified,vsf,2,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,1.327
 thyroid_recurrence,Yes,0.9,1,5,4,certified,vsf,4,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,1.327

@@ -181,3 +181,14 @@ Checked now, cloud container, commands as registered (`connect_4` not run):
 - Also moved word for word to Online Resource 1, Section S12, to stay at 25 pages: the across-table compactness numbers and "Why a disjoint baseline is needed".
 - Left for Gleb: the subtitle of the article is long and does not mention the guarantee; a shorter title was proposed in the thread, not applied.
 - Russian version: it keeps the whole text in one file with its appendices (it is a reading copy, not submitted). New content of the English body was mirrored (related work, Section 6.4, Discussion, Conclusion, the weighted certificate as an appendix); nothing was moved out of it, and its abstract and introduction were not touched.
+
+## 2026-12-23 Optimal tree on the fixed grid of floors (small and medium tables)
+
+Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`, commit 79a2ad2, fast-forwarded into this branch): grid 108 jobs ok, grid_certified 54 ok, 0 failed, 1 140 new cache files, tree_opt only. Summarised here with `run_jobs.py summarize` (both plans) and the new `experiments/grid_tree_summary.py`.
+
+- Covered: 13 tables. Left out because the tree has not run on all their configurations: adult, chess_krkp, connect_4, splice.
+- Observed-purity selection: partial centres cover more than the tree on 35 of 53 informative configurations, less on 14. Net coverage: tree ahead on 22 of 27 at tau 0.7; partial centres ahead on 15 of 26 at tau 0.9.
+- Certified selection (the tree's threshold is only a filter): tree covers more on 7 of 11 informative configurations, partial centres on 3.
+- Paper: Section 6.3 and Limitations updated, Online Resource 1 Section S14 with Table S15. SSD++ and WRAcc lists are still not repeated on the fixed grid (SSD++ run waits for the rulelist install on the desktop).
+- `pairwise_grid*.csv` rewritten by the summary step differed only in the 16th decimal and were restored to the committed files.
+- The paragraph "Rule length" of Section 5.2 was removed as a repetition (D = 4 is stated in Section 3.1, the three-column cap on splice in Section 5.1) to stay at 25 pages.
