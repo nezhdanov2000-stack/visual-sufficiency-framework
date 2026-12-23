@@ -46,3 +46,10 @@ def test_front_and_back_matter_use_the_class_commands() -> None:
 def test_open_items_are_only_those_the_authors_must_supply() -> None:
     article, _, _ = _converted()
     assert open_items(article) == ["corresponding e-mail", "Zenodo DOI of the code archive", "contribution of each author"]
+
+
+def test_captions_have_no_final_full_stop() -> None:
+    article, _, _ = _converted()
+    captions = re.findall(r"\\caption\{(.*?)\}(?:\\label|\n)", article, flags=re.S)
+    assert captions
+    assert not [c for c in captions if c.rstrip().endswith(".")]

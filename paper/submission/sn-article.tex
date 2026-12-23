@@ -120,7 +120,7 @@ The partial centres of a schema are exactly the free rules whose columns lie in 
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{Fig1.pdf}
-\caption{The winning schema $\ds{parents}\times\ds{has\_nurs}\times\ds{health}$ on \ds{nursery} (target \ds{priority}, $\tau=0.7$, $m=1$, all rows), drawn as one two-column grid per value of \ds{health}. Each of the 45 occupied cells is one sphere, coloured by its purity in three classes: at least $\tau$, between the base rate ($0.33$) and $\tau$, below the base rate. (a) Full grid: the 14 green cells are the centres. (b) Partial centres: four two-condition centres, each drawn as a green line through its three member cells, and four full cells, ringed.}\label{fig:example}
+\caption{The winning schema $\ds{parents}\times\ds{has\_nurs}\times\ds{health}$ on \ds{nursery} (target \ds{priority}, $\tau=0.7$, $m=1$, all rows), drawn as one two-column grid per value of \ds{health}. Each of the 45 occupied cells is one sphere, coloured by its purity in three classes: at least $\tau$, between the base rate ($0.33$) and $\tau$, below the base rate. (a) Full grid: the 14 green cells are the centres. (b) Partial centres: four two-condition centres, each drawn as a green line through its three member cells, and four full cells, ringed}\label{fig:example}
 \end{figure}
 
 \section{A certificate that survives the search}\label{sec:certificate}
@@ -173,7 +173,7 @@ Then, with $\lambda=\alpha/T$, the probability that some cell $c\in\mathcal{T}$ 
 Table~\ref{tab:nmin} gives $n_{\min}$, the smallest cell the certificate can certify at $\alpha=0.05$, for a pure cell and for a cell whose observed purity is five points above $\tau$.
 
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
-\caption{Smallest certifiable cell $n_{\min}$ at $\alpha=0.05$, written as \emph{pure cell / cell at observed purity $\tau+0.05$}. Family: the certificate over $T$ distinct row sets, on all rows. Tarone: the same with Proposition~S1 of Online Resource~1. Split: the exploratory/holdout split with $T_B=10$ candidates, in rows of the whole table.}\label{tab:nmin}
+\caption{Smallest certifiable cell $n_{\min}$ at $\alpha=0.05$, written as \emph{pure cell / cell at observed purity $\tau+0.05$}. Family: the certificate over $T$ distinct row sets, on all rows. Tarone: the same with Proposition~S1 of Online Resource~1. Split: the exploratory/holdout split with $T_B=10$ candidates, in rows of the whole table}\label{tab:nmin}
 \fontsize{6.8}{8.2}\selectfont\setlength{\tabcolsep}{1.5pt}%
 \hspace*{-10pt}\begin{tabular}{lrrrrrrr}
 \toprule
@@ -231,7 +231,7 @@ The real tables give 21 configurations under observed-purity selection (\ds{tita
 Table~\ref{tab:methods} lists the methods. Under certified selection every method qualifies a group by the same threshold $k^*(n,\tau,\alpha/T)$, with $T$ computed on the training fold. For the grid and rule methods this is a valid certificate, because a conjunction of at most four conditions that occurs in the training rows is a cell of some grid and hence a member of $\mathcal{T}$. For the trees and for SSD++ it is \emph{only a filter}: a leaf is grown on the target, and the $i$-th rule of an ordered list applies to the rows no earlier rule matched, which is not a cell of any partition.
 
 \begin{table}[tbp]\centering\footnotesize
-\caption{Methods compared. All select groups under the same budget of conditions.}\label{tab:methods}
+\caption{Methods compared. All select groups under the same budget of conditions}\label{tab:methods}
 \fontsize{7.5}{9}\selectfont\setlength{\tabcolsep}{2.5pt}%
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.75\linewidth}}
 \toprule
@@ -282,7 +282,7 @@ The results are in four parts: the certificate is valid (\ref{sec:validity}); wh
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\linewidth]{Fig2.pdf}
-\caption{Certified coverage on all rows against the purity floor, $\alpha=0.05$, for the 15 (table, target value) pairs whose certificate is non-empty at some floor. \emph{Union}: all certified free cells, no budget; this is the ceiling. \emph{Union, Tarone}: the same under Proposition~S1 of Online Resource~1 with $\tau_0=0.5$. At budget $B=32$: free disjoint rules, one schema with partial centres (largest $d$ of the configuration, and $d\le2$) and the full grid.}\label{fig:tau}
+\caption{Certified coverage on all rows against the purity floor, $\alpha=0.05$, for the 15 (table, target value) pairs whose certificate is non-empty at some floor. \emph{Union}: all certified free cells, no budget; this is the ceiling. \emph{Union, Tarone}: the same under Proposition~S1 of Online Resource~1 with $\tau_0=0.5$. At budget $B=32$: free disjoint rules, one schema with partial centres (largest $d$ of the configuration, and $d\le2$) and the full grid}\label{fig:tau}
 \end{figure}
 
 \paragraph{The certificate certifies more than a holdout split.} On the same folds, partial centres certified by the exploratory/holdout split cover less on nine of the ten configurations where the family bound certifies anything (mean 31 against 40 points at $B=32$), and their held-out union reaches $\tau$ in 49\,\% of the splits, against 97\,\% under the family bound (Table~S2 and Section~S12 of Online Resource~1). The split has one advantage: it is a valid certificate for every method, trees included.
@@ -305,7 +305,7 @@ The results are in four parts: the certificate is valid (\ref{sec:validity}); wh
 \paragraph{Held-out comparison under a budget.} Table~\ref{tab:counts} counts the paired comparisons, Tables~S13 and~S10 in Online Resource~1 give the coverage at $B=32$ per configuration under certified and under observed-purity selection, and Figure~S2 there shows four tables against the budget.
 
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Paired comparisons of held-out coverage over (configuration, budget) pairs; uninformative pairs left out. Left: descriptive mark $|t|\ge2$. Right: pairs that survive a Holm correction over the budgets of the same configuration at $0.05$. ``Certified'' and ``purity'' are the two selection rules; ``split'' is the holdout certificate of Section~\ref{sec:reach}. ``Gap closed'' is $(\cov_p-\cov)/(\cov_{\mathrm{rules}}-\cov)$ over pairs where disjoint rules beat the full grid by at least one point.}\label{tab:counts}
+\caption{Paired comparisons of held-out coverage over (configuration, budget) pairs; uninformative pairs left out. Left: descriptive mark $|t|\ge2$. Right: pairs that survive a Holm correction over the budgets of the same configuration at $0.05$. ``Certified'' and ``purity'' are the two selection rules; ``split'' is the holdout certificate of Section~\ref{sec:reach}. ``Gap closed'' is $(\cov_p-\cov)/(\cov_{\mathrm{rules}}-\cov)$ over pairs where disjoint rules beat the full grid by at least one point}\label{tab:counts}
 \fontsize{6.8}{8.2}\selectfont\setlength{\tabcolsep}{1.5pt}%
 \hspace*{-10pt}\begin{tabular}{llrrrrrr}
 \toprule
@@ -344,7 +344,7 @@ split & \multicolumn{7}{l}{held-out union purity $\ge\tau$: grid 43\,\%, partial
 \paragraph{Tests across tables.} The counts above are over comparisons, which share splits within a table. Table~\ref{tab:tests} takes the table as the unit.
 
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Partial centres against other methods at $B=32$, with the table as the unit: tables on which partial centres are better / equal / worse, mean difference in points, and the Holm-adjusted $p$-value of an exact Wilcoxon signed-rank test. ``Study'': the tables of the main study. ``Pooled'': the fixed grid of floors (Section~\ref{sec:grid}) pooled with \ds{fars} and \ds{shuttle}.}\label{tab:tests}
+\caption{Partial centres against other methods at $B=32$, with the table as the unit: tables on which partial centres are better / equal / worse, mean difference in points, and the Holm-adjusted $p$-value of an exact Wilcoxon signed-rank test. ``Study'': the tables of the main study. ``Pooled'': the fixed grid of floors (Section~\ref{sec:grid}) pooled with \ds{fars} and \ds{shuttle}}\label{tab:tests}
 \fontsize{7.5}{9}\selectfont\setlength{\tabcolsep}{2.5pt}%
 \begin{tabular}{lllccc}
 \toprule
@@ -394,7 +394,7 @@ The certificate removes most of the small fragments on which free disjoint rules
 None of the methods in this section carries a certificate under certified selection; for them the threshold is only a filter (Section~\ref{sec:protocol}). Partial centres are the only method of Table~\ref{tab:baselines} whose groups come with a guarantee, and on held-out coverage they win more comparisons than they lose against every method that respects the floor, except the optimal tree under certified selection, where the two tie (14 wins, 15 losses). Table~\ref{tab:baselines} summarises the comparisons; Tables~S3 and~S4 in Online Resource~1 give them per configuration.
 
 \begin{table}[tbp]\centering\small
-\caption{Partial centres against methods without a certificate. Wins / losses of partial centres on held-out coverage over the comparisons ($|t|\ge2$; 109 under observed-purity selection, 53 under certified selection), and means at $B=32$ of coverage and net coverage, written as \emph{partial centres / other method}.}\label{tab:baselines}
+\caption{Partial centres against methods without a certificate. Wins / losses of partial centres on held-out coverage over the comparisons ($|t|\ge2$; 109 under observed-purity selection, 53 under certified selection), and means at $B=32$ of coverage and net coverage, written as \emph{partial centres / other method}}\label{tab:baselines}
 \fontsize{7.5}{9}\selectfont\setlength{\tabcolsep}{2.5pt}%
 \begin{tabular}{llcccc}
 \toprule
@@ -453,7 +453,7 @@ A reader who needs neither the guarantee nor a single partition should prefer an
 
 We asked two questions about free conjunctive rules of at most $D$ conditions, with $D=4$ in the experiments.
 
-\emph{Which of them survive the search?} Those whose target count passes a threshold over the family of distinct row sets on at most $D$ columns. The family is fixed before the target is read; the threshold is valid for heterogeneous rows and simultaneous in $\tau$. The certificate makes no false certification on pure noise where a per-schema correction makes one in 67\,\% of the runs, and it certifies more than a holdout split. Its price is logarithmic in the number of columns and heavy in purity: it is empty on tables of a few hundred rows.
+\emph{Which of them survive the search?} Those whose target count passes a threshold over the family of distinct row sets on at most $D$ columns. The family is fixed before the target is read; the threshold is valid for heterogeneous rows and simultaneous in $\tau$. The certificate makes no false certification on pure noise where a per-schema correction makes one in 67\,\% of the runs. It certifies more than a holdout split, whose unions keep the floor on held-out rows in 49\,\% of the splits against 97\,\%, and none of the tree and rule-list methods we compare with offers a guarantee at all. Its price is logarithmic in the number of columns and heavy in purity: it is empty on tables of a few hundred rows.
 
 \emph{How much of what survives fits one partition?} Nearly all: a median of 89\,\% of the certifiable coverage, and a tie with free disjoint rules in 45 of 53 comparisons, although across tables this is an absence of detectable difference rather than a shown equality. What does not fit lies on other columns of wide tables. The loss of a full grid comes from fixing every column, not from sharing the columns; partial centres remove it.
 

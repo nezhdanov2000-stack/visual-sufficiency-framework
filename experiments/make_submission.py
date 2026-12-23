@@ -124,6 +124,22 @@ def _paragraph(body: str, head: str) -> str:
     return match.group(1).strip()
 
 
+def _captions_without_final_stop(body: str) -> str:
+    """The journal wants no closing punctuation in a caption: drop the final full stop of each."""
+    out: List[str] = []
+    pos = 0
+    for match in re.finditer(r"\\caption\{", body):
+        depth, i = 1, match.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(body[i], 0)
+            i += 1
+        text = body[match.end():i - 1]
+        out.append(body[pos:match.end()] + (text[:-1] if text.endswith(".") else text))
+        pos = i - 1
+    out.append(body[pos:])
+    return "".join(out)
+
+
 def convert(source: str) -> Tuple[str, Dict[str, str], Dict[str, str]]:
     """
     Returns the submission article, the table files to copy (new name ->
@@ -163,6 +179,8 @@ def convert(source: str) -> Tuple[str, Dict[str, str], Dict[str, str]]:
         return size + "%\n" + shift + match.group(0)
 
     body = re.sub(r"\\begin\{tabular\}.*?\\end\{tabular\}", fit, body, flags=re.S)
+
+    body = _captions_without_final_stop(body)
 
     figures: Dict[str, str] = {}
     number = 0
