@@ -2,6 +2,19 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Pre-registration: partial centres and disjoint rules on the planted designs
+
+Fixed before the run (this commit precedes any result):
+
+- Designs: `grid`, `two_rules`, `xor` of `experiments/compare_baselines.py::synthetic`, seed 0, at N=2000 and N=20000. Unchanged.
+- Configuration: unchanged from the committed one: tau=0.9, m=5, 5 repeats of stratified 5-fold CV, D=4, budgets 1..32.
+- Selection rules: observed purity and certified. The holdout split is not run on the planted designs (it never was).
+- Methods added to the existing per-split cache: `vsf_partial` (partial centres) and `rules_disjoint` (free disjoint rules). Methods already cached (`vsf`, `vsf_greedy`, `rules`, `rules_pure`, `tree`) are not recomputed.
+- Commands, for each design and each N:
+  `python experiments/compare_baselines.py --synthetic <design> [--n 20000] --selection purity --methods vsf,vsf_greedy,rules,rules_pure,tree,vsf_partial,rules_disjoint`
+  and the same with `--selection certified`.
+- What will be reported whatever the outcome: held-out coverage of partial centres, disjoint rules and the full grid at B=32 on the three N=20000 designs under both rules, and on `two_rules` the conditions spent. The sentence "partial centres were not run on the planted designs" is replaced by the measurement, win or loss.
+
 ## 2026-12-23 Submission-readiness audit of `paper/main_readable.tex` (branch `claude/project-thread-pwy9bx`, based on `paper/intro-rewrite`)
 
 Checked in a cloud container on this date:
