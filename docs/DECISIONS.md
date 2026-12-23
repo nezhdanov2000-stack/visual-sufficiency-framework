@@ -163,3 +163,14 @@ Other changes of the same date:
 - Section 6.4 and the Discussion now open with what the certificate gives that the compared methods do not; the numbers are those of Tables "counts", "tests" and "baselines".
 - Related work: added Reeve, Cannings and Samworth (2023) and Mueller et al. (2025) on subgroup selection with Type I error control, and Bach (2025). Not verified: the page range of the Annals paper and the DOI of the JRSSB paper (left out).
 - `make_submission.py` writes the tables into the article in a smaller size; the n_min table still exceeds the line by about 19 pt, centred into the margins.
+
+## 2026-12-23 Result: level-weighted certificate (pre-registered above)
+
+Checked now, cloud container, commands as registered (`connect_4` not run):
+
+- Noise: 1 000 runs, no certified cell under either certificate.
+- 17 pairs, 169 (pair, floor) points: non-empty 90 (uniform) and 94 (weighted). Over the 94 points where either is non-empty: weighted higher 26, equal 48, lower 20; mean +1.73 points; largest gain +82.4 (`thyroid_recurrence`, tau 0.85), largest loss -7.1 (`credit`, tau 0.55).
+- At the study floors (16 pairs on the grid; `resume` at 0.3 is not on it): 8 empty under both. The three small tables run first showed no gain.
+- Registered criterion NOT met (0 of the empty pairs became non-empty; mean gain below 2 points). Decision as registered: the paper keeps the uniform certificate; the result is reported in Online Resource 1, Section S13, with one sentence in Section 4.4.
+- Exploratory, chosen after seeing the results: on the four tables with N < 1000 weighted is higher at 16 of 23 points and never lower (mean +7.2); on larger tables higher at 10, lower at 20.
+- Not done: held-out comparison under a budget with the weighted rule; `connect_4`.

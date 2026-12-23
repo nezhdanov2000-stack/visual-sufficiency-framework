@@ -717,6 +717,43 @@ def run(tex_path: Path) -> int:
         return 100 * mean(float(r[f"rules_disj_{which}"]) - float(r[f"partial_{which}"]) for r in rows)
     ck.expect("packing: exact vs greedy", rf"\(\${between(pko, 'exact'):.1f}\$ against \${between(pko, 'greedy'):.1f}\$ points on average over these instances\)")
 
+    # --- level-weighted certificate (Online Resource 1, Section S13) ---
+    wpath = RESULTS / "weighted_certificate.csv"
+    if wpath.exists():
+        wc = read_csv(wpath)
+        gains = [(r, 100 * (float(r["coverage_weighted"]) - float(r["coverage_uniform"]))) for r in wc]
+        live = [(r, g) for r, g in gains if int(r["cells_uniform"]) > 0 or int(r["cells_weighted"]) > 0]
+        up = sum(1 for _, g in live if g > 1e-9)
+        down = sum(1 for _, g in live if g < -1e-9)
+        ck.expect("weighted: points", rf"\({len(wc)} points\).*?non-empty at "
+                  rf"{sum(1 for r in wc if int(r['cells_uniform']) > 0)} points under the uniform certificate and at "
+                  rf"{sum(1 for r in wc if int(r['cells_weighted']) > 0)} under the weighted one")
+        ck.expect("weighted: higher/equal/lower",
+                  rf"Over the {len(live)} points where either is non-empty the weighted certificate covers more at "
+                  rf"{up}, the same at {len(live) - up - down} and less at {down}")
+        ck.expect("weighted: mean and extremes",
+                  rf"mean difference is \$\+{mean(g for _, g in live):.1f}\$ points, the largest gain "
+                  rf"\$\+{max(g for _, g in live):.1f}\$.*?largest loss \$-{-min(g for _, g in live):.1f}\$")
+        at = [r for r in wc if abs(float(r["tau"]) - float(r["study_tau"])) < 1e-9]
+        e_u = sum(1 for r in at if int(r["cells_uniform"]) == 0)
+        e_w = sum(1 for r in at if int(r["cells_weighted"]) == 0)
+        if e_u == e_w:
+            ck.expect("weighted: study floors", rf"Of the {len(at)} pairs whose study floor lies on this grid, "
+                      rf"the same {e_u} are empty under both")
+        small = [(r, g) for r, g in live if int(r["n_rows"]) < 1000]
+        large = [(r, g) for r, g in live if int(r["n_rows"]) >= 1000]
+        ck.expect("weighted: small tables",
+                  rf"higher at {sum(1 for _, g in small if g > 1e-9)} of {len(small)} points and never lower "
+                  rf"\(mean \$\+{mean(g for _, g in small):.1f}\$ points\)")
+        ck.expect("weighted: large tables",
+                  rf"higher at {sum(1 for _, g in large if g > 1e-9)} points and lower at "
+                  rf"{sum(1 for _, g in large if g < -1e-9)}")
+        npath = RESULTS / "weighted_certificate_null.csv"
+        if npath.exists():
+            nz = read_csv(npath)
+            if not any(int(r["cells_uniform"]) or int(r["cells_weighted"]) for r in nz):
+                ck.expect("weighted: noise", rf"On {thin(len(nz))} tables of pure noise .*? neither certificate certifies a cell")
+
     return ck.report()
 
 

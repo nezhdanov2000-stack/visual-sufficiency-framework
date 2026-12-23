@@ -196,7 +196,7 @@ synthetic ($N=5\,000$, $M=30$) & 7\,282\,600 & 53 / 2637 & 179 / 984 & 44 / 2117
 \begin{itemize}
 \item \textbf{The price of the search is logarithmic.} From $M=5$ to $M=30$ columns the family grows by a factor of $3\,500$ and $n_{\min}$ by a factor of $1.8$.
 \item \textbf{The price of purity is heavy.} A five-point margin needs 1\,400--2\,600 rows at $\tau=0.7$ and 500--1\,000 at $\tau=0.9$, whatever $M$. On tables of a few hundred rows the certificate can certify only pure cells.
-\item \textbf{No better correction would change this.} Any correction can save only part of the factor $1.8$ and nothing of the price of purity.
+\item \textbf{No better correction would change this.} Any correction can save only part of the factor $1.8$ and nothing of the price of purity. A union bound with unequal shares, fixed before its run, leaves the same configurations empty at the floors of the study and helps mainly on the smallest tables (Online Resource~1, Section~S13).
 \end{itemize}
 
 Figure~S1 and Table~S5 in Online Resource~1 give the power. A pure cell is certified almost surely once it has $n_{\min}$ rows. A cell at $p=\tau+0.05$ needs about $1.4\,n_{\min}$ rows to be certified with probability $0.8$: 2\,020 rows at $\tau=0.7$ and 729 at $\tau=0.9$ for the \ds{titanic} family.
