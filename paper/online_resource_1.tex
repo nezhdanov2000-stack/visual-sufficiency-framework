@@ -250,7 +250,7 @@ Under certified selection 7 of the 14 configurations are informative (Table~\ref
 
 \begin{itemize}
 \item \emph{Certified selection} (18 informative configurations, 94 comparisons). Partial centres tie free disjoint rules in 76 comparisons, win 11 and lose 7 (84, 6 and 4 after Holm). The losses are the same as before: \ds{connect\_4} and \ds{nursery} (priority) at $B=32$. The held-out union reaches $\tau$ in 98\,\% of the splits. At $\tau=0.7$ the certificate is non-empty on 12 of the 19 pairs, among them three observational tables that are empty at the floors of the study.
-\item \emph{Observed-purity selection} (73 informative configurations, 373 comparisons). Partial centres lose to free disjoint rules in 62 comparisons and win 39 (45 and 25 after Holm); they are better than the full grid in 109 and never worse.
+\item \emph{Observed-purity selection} (73 informative configurations, 375 comparisons). Partial centres lose to free disjoint rules in 62 comparisons and win 39 (45 and 25 after Holm); they are better than the full grid in 109 and never worse.
 \item \emph{The size floor matters more than the method.} At $\tau=0.9$ mean net coverage goes from 8, 0 and $-15$ points (full grid, partial centres, disjoint rules) at $m=1$ to 20, 19 and 19 at $m=20$. With $\tau=0.9$ and $m=1$ no method keeps its promise: the held-out union reaches $\tau$ in 60, 55 and 46\,\% of the splits.
 \end{itemize}
 The comparisons with the optimal tree, SSD++ and the WRAcc lists were not repeated on the fixed grid and remain conditional on the hand-set floors.
@@ -290,13 +290,13 @@ On 1\,000 tables of pure noise (the design of Section~\ref{sec:validity}) neithe
 
 The criterion set before the run, a non-empty certificate on at least two of the pairs that are empty at the floor of the study or a mean gain of at least two points, was not met, and the article keeps the uniform certificate. One split was made after the results were seen and is exploratory: on the four tables with fewer than 1\,000 rows the weighted certificate is higher at 16 of 23 points and never lower (mean $+7.2$ points), and on the larger tables it is higher at 10 points and lower at 20 (mean $-0.0$). Short rules gain and four-condition rules lose, so the weighting suits small tables, where only short rules can be certified at all. \ds{connect\_4} was not run.
 
-\section{The optimal tree and SSD++ on the fixed grid of floors}\label{app:gridtree}
+\section{The optimal tree, SSD++ and the WRAcc lists on the fixed grid of floors}\label{app:gridtree}
 
-The optimal tree of the article (DL8.5, depth at most four, class weights $1:\tau/(1-\tau)$) and SSD++ (settings of the article) were run on the fixed grid of floors of Section~\ref{sec:onepartition} for 13 tables; \ds{adult}, \ds{chess}, \ds{connect\_4} and \ds{splice} are left out because the two methods have not been run on all of their configurations. Table~\ref{tab:gridtree} compares each with partial centres at $B=32$. A configuration is informative when one of the two methods compared reaches 1\,\% held-out coverage. Under certified selection the threshold is a certificate for partial centres and only a filter for the tree and for SSD++.
+The optimal tree of the article (DL8.5, depth at most four, class weights $1:\tau/(1-\tau)$) SSD++ and the WRAcc-ranked list with and without the purity filter (settings of the article) were run on the fixed grid of floors of Section~\ref{sec:onepartition} for 14 tables; \ds{adult}, \ds{chess} and \ds{connect\_4} are left out because the methods have not been run on all of their configurations. Table~\ref{tab:gridtree} compares each with partial centres at $B=32$. A configuration is informative when one of the two methods compared reaches 1\,\% held-out coverage. Under certified selection the threshold is a certificate for partial centres and only a filter for the tree and for SSD++; the WRAcc list with the floor applied consists of cells of the family, but its rules overlap, so its union may fall below the floor. The list without the floor ignores $\tau$: it covers the most and its net coverage is negative.
 
 \begin{table}[h]\centering\footnotesize
-\caption{Partial centres against the optimal tree and against SSD++ on the fixed grid of floors, $B=32$, 13 tables. $n$: configurations. ``Higher'': informative configurations on which partial centres / the other method have the higher held-out value. ``Mean'': means over the informative configurations, partial centres / other method.}\label{tab:gridtree}
-\input{tables/grid_tree}
+\caption{Partial centres against the optimal tree, SSD++ and the WRAcc lists on the fixed grid of floors, $B=32$, 14 tables. $n$: configurations. ``Higher'': informative configurations on which partial centres / the other method have the higher held-out value. ``Mean'': means over the informative configurations, partial centres / other method. ``Reaches $\tau$'': mean share of splits whose held-out union reaches the floor.}\label{tab:gridtree}
+\resizebox{\textwidth}{!}{\input{tables/grid_tree}}
 \end{table}
 
 \end{document}

@@ -207,3 +207,11 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 - Cloud container: small and medium tables (13 tables, estimate about 2.3 core-hours). Linux desktop: adult, chess_krkp, splice (about 28 core-hours) and connect_4 (about 57 core-hours).
 - Commands: `python experiments/run_jobs.py run --stage wracc --size small,medium --workers 4` and the same with `--plan grid_certified`.
 - Reported whatever the outcome, on the tables where every configuration has run: informative configurations on which partial centres / the filtered WRAcc list have the higher held-out coverage and net coverage at B = 32, and the share of splits in which the union of the unfiltered list reaches the floor.
+
+## 2026-12-23 Result: WRAcc lists, and splice, on the fixed grid of floors
+
+- WRAcc lists (with and without the purity filter) were run on the 13 small and medium tables in the cloud (162 jobs, 0 failed); splice for the optimal tree, SSD++ and the WRAcc lists came from the Linux desktop (runs/grid-small-medium, 1046f1b; no tree hit the time limit). 14 tables are complete for all three methods; adult, chess_krkp and connect_4 are still running on the desktop.
+- On the 14 tables at B = 32 (`experiments/grid_tree_summary.py`, Table S15): partial centres cover more than the optimal tree on 39 of 57 informative configurations (less on 14); SSD++ covers less on 43 of 55 (purity) and 10 of 11 (certified). The WRAcc list with the floor covers more than partial centres on 32 of 57 and less on 25 (a small loss in coverage for partial centres), while partial centres have the higher net coverage on 43. Without the floor the union of the list reaches tau in 20 % of the splits at tau = 0.7 and 9 % at 0.9.
+- The count of comparisons under observed-purity selection on the fixed grid is now 375, not 373: two (configuration, budget) pairs became informative once the WRAcc lists were in the files. Wins and losses did not change.
+- The sentences of Section 6.3 are written by `grid_tree_summary.py --sentences` and checked by `check_numbers.py`. The roadmap sentence at the start of Results was removed from the English article to stay at 25 pages.
+- Not verified: the three remaining tables.

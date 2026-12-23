@@ -113,6 +113,18 @@ breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,4,0.0,0.0,,0,,0.0,0.0,
 breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,8,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
 breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,16,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
 breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,32,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,1,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,2,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,4,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,8,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,16,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc,32,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.093
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,1,0.5294,0.0429,0.5398,25,0.0,-3.7059,0.7727,1.0,1.0,0.5294,0.5294,0.0429,-3.7059,0.7727,X_6=2,0.116
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,2,0.6212,0.0534,0.4768,25,0.0,-5.6259,0.8138,0.975,2.0,0.6247,0.6212,0.0534,-5.6259,0.8138,X_6=2 | X_5=2,0.116
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,4,0.6212,0.0534,0.4768,25,0.0,-5.6259,0.8138,0.975,4.0,0.6247,0.6212,0.0534,-5.6259,0.8138,X_6=2 | X_5=2 | X_6=2 & X_7=0,0.116
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,8,0.64,0.052,0.4577,25,0.0,-6.3906,1.0405,0.886,8.0,0.6594,0.64,0.052,-6.3906,1.0405,X_6=2 | X_5=2 | X_6=2 & X_7=0 | X_5=2 & X_6=2 | X_2=2 & X_6=2,0.116
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,16,0.6871,0.0547,0.4255,25,0.0,-7.8259,0.9478,0.884,16.0,0.7094,0.6871,0.0547,-7.8259,0.9478,X_6=2 | X_5=2 | X_6=2 & X_7=0 | X_5=2 & X_6=2 | X_2=2 & X_6=2 | X_5=2 & X_7=0 | X_6=2 & X_8=2 | X_6=2 & X_9=0 | X_7=0 & X_9=1,0.116
+breast_cancer,recurrence-events,0.9,1,5,4,certified,wracc_raw,32,0.7035,0.0471,0.4151,25,0.0,-8.3388,0.8962,0.9,32.0,0.73,0.7035,0.0471,-8.3388,0.8962,X_6=2 | X_5=2 | X_6=2 & X_7=0 | X_5=2 & X_6=2 | X_2=2 & X_6=2 | X_5=2 & X_7=0 | X_6=2 & X_8=2 | X_6=2 & X_9=0 | X_2=2 & X_6=2 & X_7=0 | X_7=0 & X_9=1 | X_5=2 & X_6=2 & X_7=0 | X_6=2 & X_7=0 & X_8=2 | X_6=2 & X_9=1 | X_6=2 & X_7=0 & X_9=1 | X_2=2 & X_5=2,0.116
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,1,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,2,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,4,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
