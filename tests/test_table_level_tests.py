@@ -10,7 +10,9 @@ from types import ModuleType
 from typing import List, Sequence, Tuple
 
 import pytest
-from scipy import stats
+
+# scipy belongs to requirements-experiments.txt; the locked core environment of CI has none.
+stats = pytest.importorskip("scipy.stats")
 
 _ROOT = Path(__file__).resolve().parents[1]
 
