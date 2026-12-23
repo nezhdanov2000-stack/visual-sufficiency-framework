@@ -133,7 +133,7 @@ def sentences(rows: List[Dict[str, object]]) -> Tuple[str, str]:
         n=t7["tables"],
         tc=tot("tree_opt", "purity", "coverage_partial_higher"), ti=tot("tree_opt", "purity", "informative"),
         tl=tot("tree_opt", "purity", "coverage_tree_higher"),
-        n7=t7["net_tree_higher"], i7=t7["informative"], n9=t9["net_partial_higher"], i9=t9["informative"],
+        n7=t7["net_tree_higher"], i7=t7["informative"], n9=t9["net_tree_higher"], i9=t9["informative"],
         cc=tot("tree_opt", "certified", "coverage_tree_higher"), ci=tot("tree_opt", "certified", "informative"),
         sc=tot("ssdpp", "purity", "coverage_partial_higher"), si=tot("ssdpp", "purity", "informative"),
         scc=tot("ssdpp", "certified", "coverage_partial_higher"), sci=tot("ssdpp", "certified", "informative"),
@@ -155,7 +155,7 @@ def sentences(rows: List[Dict[str, object]]) -> Tuple[str, str]:
     en = en_tables + (
         "Under observed-purity selection partial centres cover more than the tree on {tc} of the {ti} informative "
         "configurations and less on {tl}; in net coverage the tree is ahead on {n7} of {i7} configurations at "
-        "$\\tau=0.7$ and behind on {n9} of {i9} at $\\tau=0.9$. Under certified selection, where the tree's threshold "
+        "$\\tau=0.7$ and on {n9} of {i9} at $\\tau=0.9$. Under certified selection, where the tree's threshold "
         "is only a filter, the tree covers more on {cc} of the {ci} informative configurations. SSD++ covers less than "
         "partial centres on {sc} of {si} informative configurations under observed-purity selection and on {scc} of "
         "{sci} under certified selection, and it keeps its lead in net coverage without the certificate ({sn} of {si}). "
@@ -166,7 +166,7 @@ def sentences(rows: List[Dict[str, object]]) -> Tuple[str, str]:
     ru = ru_tables + (
         "При отборе по наблюдаемой чистоте частичные центры покрывают больше дерева на {tc} из {ti} информативных "
         "конфигураций и меньше на {tl}; по чистому покрытию дерево впереди на {n7} из {i7} конфигураций при "
-        "$\\tau=0{{,}}7$ и позади на {n9} из {i9} при $\\tau=0{{,}}9$. При сертифицированном отборе, где порог для "
+        "$\\tau=0{{,}}7$ и на {n9} из {i9} при $\\tau=0{{,}}9$. При сертифицированном отборе, где порог для "
         "дерева~--- лишь фильтр, дерево покрывает больше на {cc} из {ci} информативных конфигураций. SSD++ покрывает "
         "меньше частичных центров на {sc} из {si} информативных конфигураций при отборе по наблюдаемой чистоте и на "
         "{scc} из {sci} при сертифицированном отборе и сохраняет преимущество по чистому покрытию без сертификата "
