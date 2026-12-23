@@ -250,8 +250,6 @@ SSD++ & the MDL rule list of \citet{proenca2022} (beam 30, at most 40 rules, dep
 \end{tabular}
 \end{table}
 
-\paragraph{Why a disjoint baseline is needed.} Each overlapping rule is at purity at least $\tau$ on the training rows, but their union is not, because the rules overlap on the rows that carry the target and not on the others. Under observed-purity selection the held-out union of overlapping rules reaches $\tau$ in 60\,\% of the splits, against 77--79\,\% for the disjoint methods (Table~\ref{tab:counts}). Comparing coverage between an overlapping and a disjoint method compares different constraints.
-
 \subsection{Metrics and tests}
 
 On the held-out rows we report coverage, purity and net coverage of the union of the selected groups, the share of splits whose held-out union reaches $\tau$, the conditions spent and the number of distinct columns named.
@@ -268,7 +266,7 @@ The results are in four parts: the certificate is valid (\ref{sec:validity}); wh
 
 \subsection{The certificate is valid where a per-schema correction is not}\label{sec:validity}
 
-\paragraph{Pure noise.} On tables whose target is independent of the columns, a certificate that corrects only within one schema certifies a false cell in 67\,\% of 1\,000 runs (95\,\% interval 64--70\,\%). The family certificate certifies none in 1\,000 runs, so its rate is below 0.4\,\% at 95\,\% confidence.
+\paragraph{Pure noise.} On tables whose target is independent of the columns (3\,000 rows, twelve four-level columns, prevalence $0.45$, $\tau=0.5$), a certificate that corrects only within one schema certifies a false cell in 67\,\% of 1\,000 runs (95\,\% interval 64--70\,\%). The family certificate certifies none in 1\,000 runs, so its rate is below 0.4\,\% at 95\,\% confidence.
 
 \paragraph{Planted signal and a permutation null.} Online Resource~1 (Section~S12) reports two simulations. With a planted centre of purity $0.95$ the certificate finds it in 57\,\% of the runs at $N=1\,000$ and in 99.5\,\% at $N=2\,000$, and makes one false certificate in 1\,200 runs, at a cell that sits exactly on the floor. On a design with a cell of purity $0.85$, a Westfall--Young procedure flags that cell in every run; at $\tau=0.9$ the certificate never certifies it, which is correct.
 
@@ -383,7 +381,7 @@ Three readings follow.
 \begin{itemize}
 \item \emph{Observed-purity selection.} Partial centres reach 94\,\% of the coverage of free disjoint rules ($0.46$ against $0.49$) with 74\,\% of the conditions ($16.4$ against $22.3$) and fewer than half of the columns ($3.7$ against $8.0$). The free disjoint rules would need $3.8$ grids to be shown and fit one grid on 18\,\% of the splits.
 \item \emph{Certified selection.} The direction is the same and the difference smaller: $0.40$ against $0.42$ coverage, $8.8$ against $11.7$ conditions, $3.2$ against $4.7$ columns. The free disjoint rules need $2.0$ grids and fit one grid on 53\,\% of the splits.
-\item \emph{Across tables.} Under observed-purity selection, on the 17 tables of the study, partial centres are significantly more compact than free disjoint rules on all four measures: conditions ($15.5$ against $21.5$; Holm $p=0.005$), columns ($3.8$ against $8.1$; $0.0004$), grids ($0.96$ against $3.70$; $0.0002$) and groups ($0.003$). Under certified selection the difference is \emph{not} significant: on the 12 pooled tables they need fewer grids on 6 tables and more on none ($0.97$ against $1.54$; Holm $p=0.125$) and name fewer columns on 6 and more on 1 ($3.05$ against $3.63$; $p=0.33$).
+\item \emph{Across tables} (Online Resource~1, Section~S12). Under observed-purity selection partial centres are significantly more compact than free disjoint rules on all four measures (Holm $p\le0.005$); under certified selection the difference is \emph{not} significant.
 \end{itemize}
 The certificate removes most of the small fragments on which free disjoint rules spend their extra columns, and with them most of the compactness gap. What remains under the certificate is a smaller description at equal coverage, but not a significantly smaller one. The column count of a grid method is bounded by four by construction, so the count of grids measures how much of that bound is used, not whether one grid is easier to read.
 
@@ -422,7 +420,7 @@ certified & WRAcc list (with floor) & 10 / 1 & & \\
 
 \section{Discussion: when the certificate and one partition are worth using}\label{sec:discussion}
 
-\paragraph{What the certificate gives that the compared methods do not.} Three things hold together. First, a guarantee after the search: trees, rule lists and uncorrected subgroup lists report groups whose purity on new rows is not controlled. Groups selected by observed purity reach the floor on held-out rows in 60--79\,\% of the splits, and a WRAcc list without a floor in 16\,\%, against 97\,\% under the certificate. Second, a floor that may be moved after the data are seen, because one family serves every $\tau$. Third, more certified coverage than the one valid alternative, a holdout split, on nine of ten configurations. The guarantee costs no coverage against free rules when the description is confined to one partition: a median of 89\,\% of everything certifiable, the same share as free disjoint rules.
+\paragraph{What the certificate gives that the compared methods do not.} Three things hold together. First, a guarantee after the search: trees, rule lists and uncorrected subgroup lists report groups whose purity on new rows is not controlled. Groups selected by observed purity reach the floor on held-out rows in 60--79\,\% of the splits, and a WRAcc list without a floor in 16\,\%, against 97\,\% under the certificate. Second, a floor that may be moved after the data are seen, because one family serves every $\tau$. Third, more certified coverage than the one valid alternative, a holdout split, on nine of ten configurations. Confining the certified description to one partition costs little coverage: a median of 89\,\% of everything certifiable, the same share as free disjoint rules, with the exceptions named in Section~\ref{sec:onepartition}.
 
 \paragraph{When the certificate is informative.} Three conditions make it useful: thousands of rows or more; groups that are large and clearly above the floor; and a cost of a false group that justifies the guarantee, as when a risk group is reported to clinicians, a segment is used for credit decisions, or a slice of a model's errors is reported as systematic. On tables of a few hundred rows nothing that is not nearly pure and large can be certified at any honest level; that is a property of the question, not a defect to hide. Where the certificate is empty at every floor, the honest output is the observed-purity selection with its held-out check, reported as exploratory.
 
@@ -442,10 +440,9 @@ A reader who needs neither the guarantee nor a single partition should prefer an
 \item \textbf{Reach.} The certificate's power at $N\le500$ is negligible, and at the floors of the study it is empty on 9 of 19 configurations.
 \item \textbf{Independence.} The guarantee assumes independent rows given the columns, which \ds{titanic} violates; it is per target value and direction.
 \item \textbf{Hand-set floors.} The floors were set by hand per configuration. The fixed grid of floors confirms the comparison of grid and rule methods; the comparisons with the optimal tree, SSD++ and the WRAcc lists remain conditional on the chosen floors.
-\item \textbf{The two large tables} were chosen after a screen that looked at the target.
 \item \textbf{Four conditions.} The cost of the limit is measured on all rows, not under a budget on held-out rows, and it is not measured on \ds{connect\_4}.
-\item \textbf{Scope.} Seventeen tables with at most 60 columns. High-dimensional tables need a target-free feature pre-filter before the family is fixed; we did not build one.
-\item \textbf{Fewer splits on large tables.} \ds{connect\_4} has one repeat, so its marks rest on four degrees of freedom (14 on \ds{chess} and \ds{splice}).
+\item \textbf{Scope.} Seventeen tables with at most 60 columns. The search is exhaustive over schemas of at most four columns: a split takes under ten seconds on one core on every table up to \ds{adult} and \ds{chess} (Online Resource~1, Section~S4), and the number of schemas grows as $M^4$. High-dimensional tables need a target-free feature pre-filter before the family is fixed; we did not build one.
+\item \textbf{Large tables.} The two added large tables were chosen after a screen that looked at the target. \ds{connect\_4} has one repeat, so its marks rest on four degrees of freedom (14 on \ds{chess} and \ds{splice}).
 \item \textbf{Heuristics.} Both packings are greedy; the exact comparison covers the small tables only. Numeric columns are binned before the search and the bins are not optimised. The capacity rule interacts with the folds on \ds{car}.
 \end{itemize}
 

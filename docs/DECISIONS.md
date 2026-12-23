@@ -174,3 +174,10 @@ Checked now, cloud container, commands as registered (`connect_4` not run):
 - Registered criterion NOT met (0 of the empty pairs became non-empty; mean gain below 2 points). Decision as registered: the paper keeps the uniform certificate; the result is reported in Online Resource 1, Section S13, with one sentence in Section 4.4.
 - Exploratory, chosen after seeing the results: on the four tables with N < 1000 weighted is higher at 16 of 23 points and never lower (mean +7.2); on larger tables higher at 10, lower at 20.
 - Not done: held-out comparison under a budget with the weighted rule; `connect_4`.
+
+## 2026-12-23 Reviewer read of the 25-page version; Russian version
+
+- Fixed after the read: the pure-noise design is now stated in Section 6.1 (3 000 rows, twelve four-level columns, prevalence 0.45, tau 0.5); the Discussion no longer says the partition "costs no coverage" (it costs little, with the exceptions of Section 6.3); a sentence on running time and the M^4 growth was added to Limitations (the article did not mention cost at all); two Limitations bullets on large tables were merged.
+- Also moved word for word to Online Resource 1, Section S12, to stay at 25 pages: the across-table compactness numbers and "Why a disjoint baseline is needed".
+- Left for Gleb: the subtitle of the article is long and does not mention the guarantee; a shorter title was proposed in the thread, not applied.
+- Russian version: it keeps the whole text in one file with its appendices (it is a reading copy, not submitted). New content of the English body was mirrored (related work, Section 6.4, Discussion, Conclusion, the weighted certificate as an appendix); nothing was moved out of it, and its abstract and introduction were not touched.
