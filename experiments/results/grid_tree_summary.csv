@@ -1,0 +1,9 @@
+against,selection,tau,tables,configurations,informative,coverage_partial_higher,coverage_tree_higher,coverage_partial,coverage_tree,net_partial_higher,net_tree_higher,net_partial,net_tree,tables_left_out
+tree_opt,purity,0.7,13,28,27,19,6,0.5139,0.4881,5,22,0.2077,0.2708,adult chess_krkp connect_4 splice
+tree_opt,purity,0.9,13,28,26,16,8,0.3704,0.3622,15,11,0.0815,0.0708,adult chess_krkp connect_4 splice
+tree_opt,certified,0.7,13,14,8,1,6,0.5265,0.6081,1,6,0.3989,0.4916,adult chess_krkp connect_4 splice
+tree_opt,certified,0.9,13,14,3,2,1,0.6028,0.6054,1,2,0.4769,0.5898,adult chess_krkp connect_4 splice
+ssdpp,purity,0.7,13,28,26,22,4,0.5333,0.4342,4,22,0.2204,0.3245,adult chess_krkp connect_4 splice
+ssdpp,purity,0.9,13,28,25,19,6,0.3849,0.362,6,19,0.1034,0.2603,adult chess_krkp connect_4 splice
+ssdpp,certified,0.7,13,14,7,7,0,0.6018,0.5045,5,2,0.4559,0.4858,adult chess_krkp connect_4 splice
+ssdpp,certified,0.9,13,14,3,2,0,0.6028,0.5336,1,1,0.4769,0.5247,adult chess_krkp connect_4 splice

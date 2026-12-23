@@ -290,4 +290,13 @@ On 1\,000 tables of pure noise (the design of Section~\ref{sec:validity}) neithe
 
 The criterion set before the run, a non-empty certificate on at least two of the pairs that are empty at the floor of the study or a mean gain of at least two points, was not met, and the article keeps the uniform certificate. One split was made after the results were seen and is exploratory: on the four tables with fewer than 1\,000 rows the weighted certificate is higher at 16 of 23 points and never lower (mean $+7.2$ points), and on the larger tables it is higher at 10 points and lower at 20 (mean $-0.0$). Short rules gain and four-condition rules lose, so the weighting suits small tables, where only short rules can be certified at all. \ds{connect\_4} was not run.
 
+\section{The optimal tree and SSD++ on the fixed grid of floors}\label{app:gridtree}
+
+The optimal tree of the article (DL8.5, depth at most four, class weights $1:\tau/(1-\tau)$) and SSD++ (settings of the article) were run on the fixed grid of floors of Section~\ref{sec:onepartition} for 13 tables; \ds{adult}, \ds{chess}, \ds{connect\_4} and \ds{splice} are left out because the two methods have not been run on all of their configurations. Table~\ref{tab:gridtree} compares each with partial centres at $B=32$. A configuration is informative when one of the two methods compared reaches 1\,\% held-out coverage. Under certified selection the threshold is a certificate for partial centres and only a filter for the tree and for SSD++.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Partial centres against the optimal tree and against SSD++ on the fixed grid of floors, $B=32$, 13 tables. $n$: configurations. ``Higher'': informative configurations on which partial centres / the other method have the higher held-out value. ``Mean'': means over the informative configurations, partial centres / other method.}\label{tab:gridtree}
+\input{tables/grid_tree}
+\end{table}
+
 \end{document}

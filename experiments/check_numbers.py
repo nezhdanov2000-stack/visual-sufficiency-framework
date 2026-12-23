@@ -294,7 +294,7 @@ def run(tex_path: Path) -> int:
     if round(100 * med(share)) != round(100 * med(share_rd)):
         ck.failures.append("tau: partial centres and disjoint rules no longer share the median; rewrite 'the same median'")
     m89 = f"{100 * med(share):.0f}"
-    ck.expect("abstract: median share", rf"a median of {m89}\\,\\% of their coverage over floors from 0.5 to 0.95")
+    ck.expect("abstract: median share", rf"hold a median of {m89}\\,\\% of their coverage, the same share as free disjoint rules")
     ck.expect("contributions: median share", rf"holds a median of {m89}\\,\\% of the coverage of all certified free rules")
     ck.expect("discussion: median share", rf"It holds a median of {m89}\\,\\% of everything certifiable")
     ck.expect("conclusion: median share", rf"a median of {m89}\\,\\% of the certifiable coverage")
@@ -753,6 +753,33 @@ def run(tex_path: Path) -> int:
             nz = read_csv(npath)
             if not any(int(r["cells_uniform"]) or int(r["cells_weighted"]) for r in nz):
                 ck.expect("weighted: noise", rf"On {thin(len(nz))} tables of pure noise .*? neither certificate certifies a cell")
+
+    # --- optimal tree on the fixed grid of floors (Section 6.3; Online Resource 1, Section S14) ---
+    gpath = RESULTS / "grid_tree_summary.csv"
+    if gpath.exists():
+        gt = {(r["selection"], r["tau"]): r for r in read_csv(gpath) if r["against"] == "tree_opt"}
+        gs = {(r["selection"], r["tau"]): r for r in read_csv(gpath) if r["against"] == "ssdpp"}
+        pur = [gt[("purity", "0.7")], gt[("purity", "0.9")]]
+        cer = [gt[("certified", "0.7")], gt[("certified", "0.9")]]
+        tot = lambda rows, col: sum(int(r[col]) for r in rows)  # noqa: E731
+        ck.expect("grid tree: tables", rf"repeated on the fixed grid on {pur[0]['tables']} tables")
+        ck.expect("grid tree: purity coverage",
+                  rf"cover more than the tree on {tot(pur, 'coverage_partial_higher')} of the "
+                  rf"{tot(pur, 'informative')} informative configurations and less on {tot(pur, 'coverage_tree_higher')}")
+        ck.expect("grid tree: purity net",
+                  rf"ahead on {pur[0]['net_tree_higher']} of {pur[0]['informative']} configurations at \$\\tau=0.7\$ "
+                  rf"and behind on {pur[1]['net_partial_higher']} of {pur[1]['informative']} at \$\\tau=0.9\$")
+        spur = [gs[("purity", "0.7")], gs[("purity", "0.9")]]
+        scer = [gs[("certified", "0.7")], gs[("certified", "0.9")]]
+        ck.expect("grid ssdpp: coverage",
+                  rf"covers less than partial centres on {tot(spur, 'coverage_partial_higher')} of "
+                  rf"{tot(spur, 'informative')} informative configurations under observed-purity selection and on "
+                  rf"{tot(scer, 'coverage_partial_higher')} of {tot(scer, 'informative')} under certified selection")
+        ck.expect("grid ssdpp: net", rf"lead in net coverage without the certificate "
+                  rf"\({tot(spur, 'net_tree_higher')} of {tot(spur, 'informative')}\)")
+        ck.expect("grid tree: certified coverage",
+                  rf"the tree covers more on {tot(cer, 'coverage_tree_higher')} of the {tot(cer, 'informative')} "
+                  rf"informative configurations")
 
     return ck.report()
 

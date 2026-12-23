@@ -181,3 +181,29 @@ Checked now, cloud container, commands as registered (`connect_4` not run):
 - Also moved word for word to Online Resource 1, Section S12, to stay at 25 pages: the across-table compactness numbers and "Why a disjoint baseline is needed".
 - Left for Gleb: the subtitle of the article is long and does not mention the guarantee; a shorter title was proposed in the thread, not applied.
 - Russian version: it keeps the whole text in one file with its appendices (it is a reading copy, not submitted). New content of the English body was mirrored (related work, Section 6.4, Discussion, Conclusion, the weighted certificate as an appendix); nothing was moved out of it, and its abstract and introduction were not touched.
+
+## 2026-12-23 Optimal tree on the fixed grid of floors (small and medium tables)
+
+Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`, commit 79a2ad2, fast-forwarded into this branch): grid 108 jobs ok, grid_certified 54 ok, 0 failed, 1 140 new cache files, tree_opt only. Summarised here with `run_jobs.py summarize` (both plans) and the new `experiments/grid_tree_summary.py`.
+
+- Covered: 13 tables. Left out because the tree has not run on all their configurations: adult, chess_krkp, connect_4, splice.
+- Observed-purity selection: partial centres cover more than the tree on 35 of 53 informative configurations, less on 14. Net coverage: tree ahead on 22 of 27 at tau 0.7; partial centres ahead on 15 of 26 at tau 0.9.
+- Certified selection (the tree's threshold is only a filter): tree covers more on 7 of 11 informative configurations, partial centres on 3.
+- Paper: Section 6.3 and Limitations updated, Online Resource 1 Section S14 with Table S15. SSD++ and WRAcc lists are still not repeated on the fixed grid (SSD++ run waits for the rulelist install on the desktop).
+- `pairwise_grid*.csv` rewritten by the summary step differed only in the 16th decimal and were restored to the committed files.
+- The paragraph "Rule length" of Section 5.2 was removed as a repetition (D = 4 is stated in Section 3.1, the three-column cap on splice in Section 5.1) to stay at 25 pages.
+
+## 2026-12-23 Abstract, introduction, subtitle; SSD++ on the fixed grid
+
+- Abstract (250 words) and three introduction edits applied in English and Russian after Gleb saw the text and said to do everything needed (commit "new abstract ... and three introduction edits"). Subtitle changed in a separate commit to "A Guarantee That Survives the Search, and How Much of It One Partition Holds". Either commit can be reverted on its own.
+- SSD++ on the fixed grid, run on the Linux desktop (branch `runs/grid-small-medium`, commit 309b623, merged here): 13 tables, the same as for the optimal tree. Observed-purity selection: partial centres cover more on 41 of 51 informative configurations (SSD++ on 10); SSD++ has the higher net coverage on 41 of 51. Certified selection: partial centres cover more on 9 of 10 and never less; net coverage 6 against 3.
+- Still not repeated on the fixed grid: WRAcc lists; the tree and SSD++ on adult, chess_krkp, connect_4 and splice (heavy).
+- Checked now: `check_numbers.py` 139 found, 0 missing; Springer-class PDF 25 pages, no undefined reference. The last page is nearly full: about four more lines of body text push it to 26.
+- Shortened to keep 25 pages: the Discussion paragraph on what the certificate gives, one Conclusion sentence, the lead of Section 6.4, and the sentence "A reader whose question is the cleanest small description should prefer the rule list" (the Discussion says the same).
+
+## 2026-12-23 Pre-registration: WRAcc lists on the fixed grid of floors (before the run)
+
+- Same plans as before (`grid`, `grid_certified`), same floors, size floors, splits and seeds; stage `wracc` (methods `wracc` and `wracc_raw`, settings of the main study). Nothing is tuned.
+- Cloud container: small and medium tables (13 tables, estimate about 2.3 core-hours). Linux desktop: adult, chess_krkp, splice (about 28 core-hours) and connect_4 (about 57 core-hours).
+- Commands: `python experiments/run_jobs.py run --stage wracc --size small,medium --workers 4` and the same with `--plan grid_certified`.
+- Reported whatever the outcome, on the tables where every configuration has run: informative configurations on which partial centres / the filtered WRAcc list have the higher held-out coverage and net coverage at B = 32, and the share of splits in which the union of the unfiltered list reaches the floor.

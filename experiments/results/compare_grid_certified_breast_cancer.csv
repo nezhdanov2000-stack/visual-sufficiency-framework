@@ -107,3 +107,15 @@ breast_cancer,recurrence-events,0.9,1,5,4,certified,tree,4,0.0,0.0,,0,,0.0,0.0,,
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree,8,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.131
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree,16,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.131
 breast_cancer,recurrence-events,0.9,1,5,4,certified,tree,32,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.131
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,1,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,2,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,4,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,8,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,16,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,ssdpp,32,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.069
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,1,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,2,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,4,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,8,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,16,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
+breast_cancer,recurrence-events,0.9,1,5,4,certified,tree_opt,32,0.0,0.0,,0,,0.0,0.0,,0.0,0.0,0.0,0.0,0.0,0.0,,0.321
