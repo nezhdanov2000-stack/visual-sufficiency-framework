@@ -135,3 +135,14 @@ Open before submission (not done, need Gleb):
 - Partial centres were never run on the planted designs (Section 6.3 says so); a small run would turn a statement about the construction into a measurement.
 - Comparisons with the optimal tree, SSD++ and WRAcc lists are not repeated on the fixed grid of floors.
 - Heavy experiments were not started in the cloud.
+
+## 2026-12-23 Pre-registration: level-weighted certificate (written before any run on data)
+
+Reason: at the floors of the study the certificate is empty on 9 of 19 configurations. The uniform certificate tests every distinct row set at alpha / T, and T is dominated by four-column cells. A union bound allows unequal shares that are fixed without the target.
+
+- Rule (fixed): a row set whose shortest description in the search has l columns is tested at alpha / (L * T_l), where T_l is the number of distinct row sets of level l and L the number of non-empty levels (`vsf/weighted.py`). Every level gets alpha / L. No other weighting will be tried on these data.
+- Data and settings (fixed): the 19 (table, target value) pairs of `tau_curves.targets()`, each at its own m and max_d, all rows, alpha = 0.05, floors 0.50, 0.55, ..., 0.95. Seeds: none needed (deterministic). Order: the three small tables first (`mlc_churn`, `wa_churn`, `credit`), then every table except `connect_4`. `connect_4` (about 6 hours for the uniform curve) is run only on the Linux desktop and only if the rest shows a gain.
+- Noise check (fixed): 1 000 tables of pure noise in the design of `null_certificate.py` (3 000 rows, 12 columns of 4 levels, prevalence 0.45, tau 0.5, max_d 4, seeds 0..999); share of runs with at least one certified cell under each certificate. Expected at most 5 %.
+- Commands: `python experiments/weighted_certificate.py --only mlc_churn,wa_churn,credit`, then `--skip connect_4`, then `--null 1000`, then `--summary`.
+- Reported whatever the outcome: coverage of the union of certified free cells under both certificates at the study floor of every pair; the number of pairs empty under each; over all (pair, floor) points the counts weighted higher / equal / lower, the mean difference, the largest gain and the largest loss.
+- "Gain" that justifies the next step (held-out comparison under a budget, text in the paper): the weighted certificate is non-empty at the study floor on at least 2 of the 9 pairs that are empty now, or the mean difference over the non-empty points is at least +2 points. Otherwise the result goes to the Online Resource as a negative finding and the paper keeps the uniform certificate.
