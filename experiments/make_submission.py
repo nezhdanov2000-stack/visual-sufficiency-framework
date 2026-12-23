@@ -38,8 +38,7 @@ OUT = PAPER / "submission"
 ARTICLE = "sn-article.tex"
 
 TITLE = "Certified Free Rules"
-SUBTITLE = ("How the Purity Floor and the Number of Partition Columns Determine "
-            "What Share of Them the Aggregate Cells of One Partition Hold")
+SUBTITLE = "A Guarantee That Survives the Search, and How Much of It One Partition Holds"
 KEYWORDS = ("Subgroup discovery", "Statistically sound pattern mining", "Family-wise error rate",
             "Data cube", "Rule sets", "Interpretable descriptions")
 
