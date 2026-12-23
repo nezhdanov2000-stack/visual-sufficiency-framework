@@ -39,6 +39,8 @@
 Subgroup discovery searches many conjunctive rules and reports those in which a target value is most concentrated. Among the many rules a search tries, some hold a high share of the target value by chance. Fisher's exact test judges each rule on its own and ignores that it was selected from many others. We propose a certificate with the option of changing the purity floor $\tau$; it accounts for all the rules checked, of different lengths, at once, and stays valid when rows have different probabilities: the statement ``the mean target probability in this subgroup exceeds a floor $\tau$'' then holds for every reported rule simultaneously. To do so, every group of rows the search can return is tested with one correction for their number. On tables of pure noise the certificate certified no false subgroup in 1\,000 runs, where a correction made within one set of columns certified one in 67\,\% of the runs. We then measure how much of the certified rules a single partition of the rows can show when its aggregate cells, which fix only some of its columns, are used: a median of 89\,\% of their coverage over floors from 0.5 to 0.95, with fewer columns named, a gain in compactness that is significant across tables only without the certificate. The guarantee has a price: at the floors of the study it certifies nothing on 9 of 19 real configurations, and when no guarantee is needed an optimal decision tree and SSD++ reach higher net coverage.
 \end{abstract}
 
+\noindent\textbf{Keywords:} subgroup discovery; statistically sound pattern mining; family-wise error rate; data cube; rule sets; interpretable descriptions
+
 \section{Introduction}
 
 Subgroup discovery \citep{klosgen1996,wrobel1997,atzmueller2015} looks for where a value of the target is concentrated and answers with a list of conjunctive rules, such as $\ds{class}=\ds{1st}\wedge\ds{sex}=\ds{female}$. Such a list has three weaknesses.
@@ -540,6 +542,14 @@ Two directions follow. Ordered (``else'') semantics, which lets SSD++ find pure 
 \section*{Reproducibility}
 
 Code: [Zenodo DOI]. \texttt{PAPER.md} in the repository lists the script that produces every table, figure and quoted number. Every number is produced by a script in \texttt{experiments/} with seed 0 from data loaded through a manifest, and \texttt{experiments/check\_numbers.py} fails when a number quoted in the text drifts from the results. Every table in \texttt{benchmark\_data/} is rebuilt byte for byte by a build script from a pinned public source, so the preprocessing is code, not description. \texttt{requirements-experiments.txt} pins every package.
+
+\section*{Declarations}
+
+\paragraph{Data availability.} All tables used in the study are public. Their sources, SHA-256 hashes and preprocessing are listed in \texttt{benchmark\_data/MANIFEST.csv} in the repository, and each table is rebuilt from its source by a script in \texttt{experiments/}.
+
+\paragraph{Code availability.} The library, the experiment scripts and the cached per-split results are in the repository named under Reproducibility, under the MIT licence.
+
+\paragraph{Ethics approval.} The study uses only public, previously published tables and involves no human participants or animals; no approval was required.
 
 \paragraph{Use of AI assistance.} Parts of the code, the experiment scripts and the drafting of this text were produced with an AI coding assistant (Claude, Anthropic) under the authors' direction; the repository history records the commits it authored. The authors reviewed every line of code and every number reported here and take full responsibility for them.
 

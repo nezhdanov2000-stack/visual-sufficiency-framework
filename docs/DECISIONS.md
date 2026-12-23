@@ -2,6 +2,21 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Decision (Gleb): target journal is the Journal of Intelligent Information Systems (Springer); backup Advances in Data Analysis and Classification
+
+Gleb's priorities, in their words on a call: journal level first, then speed of review and realistic chances; open access is secondary; budget at most about USD 1000-1200.
+
+Done on this branch for the submission:
+
+- Keywords line after the abstract and a Declarations block (data availability, code availability, ethics, use of AI) in both versions. Only statements that follow from the repository were written.
+- CI: `tests/test_table_level_tests.py` imported scipy at module level, so collection failed in the locked CI environment on every branch, `main` included. It now skips without scipy. The GitHub run on commit 4e7303a is green in all five jobs.
+
+Checked today: the journal's scope page lists "machine learning, knowledge discovery, and data mining" and "uncertainty management" among its topics, which covers this paper; the journal page reports a median of 5 days to first decision.
+
+Not verified, because the journal's submission-guidelines page could not be read from the cloud (it redirects to a Springer sign-in address that fails): whether review is single- or double-blind, any length limit, the abstract word limit (the abstract has 254 words; the usual Springer limit is 150-250), and the exact list of required declarations. The Springer Nature LaTeX class (`sn-jnl.cls`) is not in TeX Live and its official download host is blocked in the cloud, so the paper is still in the `article` class.
+
+Missing and needed from Gleb: funding statement, competing-interests statement, author contributions, corresponding author's e-mail and ORCID iDs, the Zenodo DOI, and the Springer Nature LaTeX template zip (or network access to resource-cms.springernature.com).
+
 ## 2026-12-23 Decision (Gleb): no user study before submission
 
 There will be no study on people. The paper keeps its present position: it does not claim that one partition is easier to read, lists this under Limitations and leaves a reading study as future work. No text was changed for this decision. Consequence for the venue: the contribution rests on the certificate and the measurements alone, so a Q2 journal is the realistic target; this assessment is a judgement, not a checked fact.
