@@ -757,7 +757,8 @@ def run(tex_path: Path) -> int:
     # --- optimal tree on the fixed grid of floors (Section 6.3; Online Resource 1, Section S14) ---
     gpath = RESULTS / "grid_tree_summary.csv"
     if gpath.exists():
-        gt = {(r["selection"], r["tau"]): r for r in read_csv(gpath)}
+        gt = {(r["selection"], r["tau"]): r for r in read_csv(gpath) if r["against"] == "tree_opt"}
+        gs = {(r["selection"], r["tau"]): r for r in read_csv(gpath) if r["against"] == "ssdpp"}
         pur = [gt[("purity", "0.7")], gt[("purity", "0.9")]]
         cer = [gt[("certified", "0.7")], gt[("certified", "0.9")]]
         tot = lambda rows, col: sum(int(r[col]) for r in rows)  # noqa: E731
@@ -768,6 +769,14 @@ def run(tex_path: Path) -> int:
         ck.expect("grid tree: purity net",
                   rf"ahead on {pur[0]['net_tree_higher']} of {pur[0]['informative']} configurations at \$\\tau=0.7\$ "
                   rf"and behind on {pur[1]['net_partial_higher']} of {pur[1]['informative']} at \$\\tau=0.9\$")
+        spur = [gs[("purity", "0.7")], gs[("purity", "0.9")]]
+        scer = [gs[("certified", "0.7")], gs[("certified", "0.9")]]
+        ck.expect("grid ssdpp: coverage",
+                  rf"covers less than partial centres on {tot(spur, 'coverage_partial_higher')} of "
+                  rf"{tot(spur, 'informative')} informative configurations under observed-purity selection and on "
+                  rf"{tot(scer, 'coverage_partial_higher')} of {tot(scer, 'informative')} under certified selection")
+        ck.expect("grid ssdpp: net", rf"lead in net coverage without the certificate "
+                  rf"\({tot(spur, 'net_tree_higher')} of {tot(spur, 'informative')}\)")
         ck.expect("grid tree: certified coverage",
                   rf"the tree covers more on {tot(cer, 'coverage_tree_higher')} of the {tot(cer, 'informative')} "
                   rf"informative configurations")

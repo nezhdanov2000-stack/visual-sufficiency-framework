@@ -192,3 +192,11 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 - Paper: Section 6.3 and Limitations updated, Online Resource 1 Section S14 with Table S15. SSD++ and WRAcc lists are still not repeated on the fixed grid (SSD++ run waits for the rulelist install on the desktop).
 - `pairwise_grid*.csv` rewritten by the summary step differed only in the 16th decimal and were restored to the committed files.
 - The paragraph "Rule length" of Section 5.2 was removed as a repetition (D = 4 is stated in Section 3.1, the three-column cap on splice in Section 5.1) to stay at 25 pages.
+
+## 2026-12-23 Abstract, introduction, subtitle; SSD++ on the fixed grid
+
+- Abstract (250 words) and three introduction edits applied in English and Russian after Gleb saw the text and said to do everything needed (commit "new abstract ... and three introduction edits"). Subtitle changed in a separate commit to "A Guarantee That Survives the Search, and How Much of It One Partition Holds". Either commit can be reverted on its own.
+- SSD++ on the fixed grid, run on the Linux desktop (branch `runs/grid-small-medium`, commit 309b623, merged here): 13 tables, the same as for the optimal tree. Observed-purity selection: partial centres cover more on 41 of 51 informative configurations (SSD++ on 10); SSD++ has the higher net coverage on 41 of 51. Certified selection: partial centres cover more on 9 of 10 and never less; net coverage 6 against 3.
+- Still not repeated on the fixed grid: WRAcc lists; the tree and SSD++ on adult, chess_krkp, connect_4 and splice (heavy).
+- Checked now: `check_numbers.py` 139 found, 0 missing; Springer-class PDF 25 pages, no undefined reference. The last page is nearly full: about four more lines of body text push it to 26.
+- Shortened to keep 25 pages: the Discussion paragraph on what the certificate gives, one Conclusion sentence, the lead of Section 6.4, and the sentence "A reader whose question is the cleanest small description should prefer the rule list" (the Discussion says the same).

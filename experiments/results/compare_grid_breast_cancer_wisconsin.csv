@@ -41,6 +41,12 @@ breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree,4,0.9834,0.0097,0.7532,2
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree,8,0.9834,0.0097,0.7532,25,1.0,0.2286,0.0593,1.0,1.0,0.9834,0.1294,0.0225,-0.4295,0.0628,entropy-None-depth1-leaf1,0.242
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree,16,0.9801,0.0135,0.7569,25,1.0,0.2408,0.0636,0.984,1.56,0.9836,0.1212,0.0286,-0.4221,0.078,entropy-None-depth1-leaf1,0.242
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree,32,0.9726,0.0151,0.7711,25,1.0,0.2874,0.0882,0.946,4.0,0.9849,0.0738,0.0274,-0.4024,0.0886,entropy-None-depth1-leaf1,0.242
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,1,0.2548,0.0508,0.9832,25,1.0,0.2393,0.0372,0.41,1.0,0.3153,-0.2805,0.0601,-0.2669,0.0559,ssdpp#2,0.076
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,2,0.5328,0.042,0.9788,25,1.0,0.5036,0.0399,0.687,2.0,0.5747,-0.0782,0.0497,-0.0334,0.0607,ssdpp#2 | ssdpp#0,0.076
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,4,0.7858,0.0269,0.9825,25,1.0,0.7528,0.0394,0.948,4.0,0.8087,0.0894,0.041,0.2001,0.0497,ssdpp#2 | ssdpp#0 | ssdpp#1 | ssdpp#3,0.076
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,8,0.8106,0.0251,0.981,25,1.0,0.7737,0.0396,0.955,4.72,0.8396,-0.0433,0.0373,0.1156,0.0499,ssdpp#2 | ssdpp#0 | ssdpp#1 | ssdpp#3 | ssdpp#4,0.076
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,16,0.8106,0.0251,0.981,25,1.0,0.7737,0.0396,0.955,4.72,0.8396,-0.0482,0.0371,0.1108,0.045,ssdpp#2 | ssdpp#0 | ssdpp#1 | ssdpp#3 | ssdpp#4,0.076
+breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,ssdpp,32,0.8106,0.0251,0.981,25,1.0,0.7737,0.0396,0.955,4.72,0.8396,-0.0881,0.032,0.084,0.0494,ssdpp#2 | ssdpp#0 | ssdpp#1 | ssdpp#3 | ssdpp#4,0.076
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree_opt,1,0.5353,0.037,0.9782,25,1.0,0.5062,0.04,1.0,1.0,0.5353,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,2.979
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree_opt,2,0.8687,0.0515,0.8837,25,1.0,0.5956,0.0565,0.867,1.96,0.8799,0.2577,0.0664,0.0585,0.0745,dl85-depth2-leaf1,2.979
 breast_cancer_wisconsin,malignant,0.7,1,5,4,purity,tree_opt,4,0.9127,0.0297,0.8849,25,1.0,0.6319,0.0523,0.907,4.0,0.9324,0.2163,0.0496,0.0792,0.0569,dl85-depth2-leaf1 | dl85-depth2-leaf0,2.979
@@ -89,6 +95,12 @@ breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree,4,0.9834,0.0097,0.7532,
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree,8,0.9834,0.0097,0.7532,25,1.0,0.2286,0.0593,1.0,1.0,0.9834,0.1974,0.0381,-0.3731,0.0663,entropy-None-depth1-leaf1,0.235
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree,16,0.9834,0.0097,0.7532,25,1.0,0.2286,0.0593,1.0,1.0,0.9834,0.1707,0.037,-0.3939,0.0593,entropy-None-depth1-leaf1,0.235
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree,32,0.9834,0.0097,0.7532,25,1.0,0.2286,0.0593,1.0,1.0,0.9834,0.1707,0.037,-0.3939,0.0593,entropy-None-depth1-leaf1,0.235
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,1,0.2548,0.0508,0.9832,25,1.0,0.2393,0.0372,0.41,1.0,0.3153,-0.2805,0.0601,-0.2669,0.0559,ssdpp#2,0.037
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,2,0.5419,0.0388,0.9788,25,1.0,0.5128,0.0385,0.714,2.0,0.5768,-0.0126,0.0391,0.036,0.0536,ssdpp#2 | ssdpp#0,0.037
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,4,0.7277,0.0317,0.9818,25,1.0,0.6966,0.0461,0.915,2.96,0.756,0.1335,0.0461,0.2224,0.0617,ssdpp#2 | ssdpp#0 | ssdpp#1,0.037
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,8,0.7277,0.0317,0.9818,25,1.0,0.6966,0.0461,0.915,2.96,0.756,-0.0583,0.052,0.0949,0.0567,ssdpp#2 | ssdpp#0 | ssdpp#1,0.037
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,16,0.7277,0.0317,0.9818,25,1.0,0.6966,0.0461,0.915,2.96,0.756,-0.0849,0.0534,0.0741,0.0662,ssdpp#2 | ssdpp#0 | ssdpp#1,0.037
+breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,ssdpp,32,0.7277,0.0317,0.9818,25,1.0,0.6966,0.0461,0.915,2.96,0.756,-0.0849,0.0534,0.0741,0.0662,ssdpp#2 | ssdpp#0 | ssdpp#1,0.037
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree_opt,1,0.5353,0.037,0.9782,25,1.0,0.5062,0.04,1.0,1.0,0.5353,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,1.065
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree_opt,2,0.7444,0.0734,0.8919,25,1.0,0.51,0.0365,0.729,1.8,0.7602,0.1899,0.0692,0.0332,0.0541,dl85-depth1-leaf0,1.065
 breast_cancer_wisconsin,malignant,0.7,20,5,4,purity,tree_opt,4,0.8349,0.0533,0.8949,25,1.0,0.5888,0.0364,0.812,3.48,0.8654,0.2407,0.0599,0.1146,0.0574,dl85-depth2-leaf0 | dl85-depth2-leaf1,1.065
@@ -203,6 +215,12 @@ breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree,4,0.8119,0.0517,0.9279,
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree,8,0.8136,0.0494,0.9281,25,0.92,0.2152,0.1941,0.882,3.08,0.8168,0.1405,0.0622,-0.1291,0.2073,gini-None-depth3-leaf3,0.21
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree,16,0.8168,0.0438,0.9281,25,0.92,0.2185,0.1958,0.89,3.44,0.8215,0.1163,0.0538,-0.0781,0.1842,gini-None-depth3-leaf3,0.21
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree,32,0.8168,0.0438,0.9281,25,0.92,0.2185,0.1958,0.89,3.44,0.8215,0.1163,0.0538,-0.0781,0.1842,gini-None-depth3-leaf3,0.21
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,1,0.2548,0.0508,0.9832,25,1.0,0.195,0.0465,0.41,1.0,0.3153,-0.2805,0.0601,-0.228,0.0576,ssdpp#2,0.036
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,2,0.5419,0.0388,0.9788,25,1.0,0.4296,0.0764,0.714,2.0,0.5768,0.0066,0.0387,0.0066,0.0387,ssdpp#2 | ssdpp#0,0.036
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,4,0.7252,0.0333,0.9825,25,1.0,0.6128,0.0985,0.918,2.92,0.7521,0.1153,0.043,0.1525,0.111,ssdpp#2 | ssdpp#0 | ssdpp#1,0.036
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,8,0.7252,0.0333,0.9825,25,1.0,0.6128,0.0985,0.918,2.92,0.7521,0.0521,0.0553,0.2685,0.1586,ssdpp#2 | ssdpp#0 | ssdpp#1,0.036
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,16,0.7252,0.0333,0.9825,25,1.0,0.6128,0.0985,0.918,2.92,0.7521,0.0247,0.0483,0.3162,0.1291,ssdpp#2 | ssdpp#0 | ssdpp#1,0.036
+breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,ssdpp,32,0.7252,0.0333,0.9825,25,1.0,0.6128,0.0985,0.918,2.92,0.7521,0.0247,0.0483,0.3162,0.1291,ssdpp#2 | ssdpp#0 | ssdpp#1,0.036
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree_opt,1,0.5353,0.037,0.9782,25,1.0,0.423,0.0815,1.0,1.0,0.5353,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,1.505
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree_opt,2,0.5353,0.037,0.9782,25,1.0,0.423,0.0815,1.0,1.0,0.5353,0.0,0.0,0.0,0.0,dl85-depth1-leaf0,1.505
 breast_cancer_wisconsin,malignant,0.9,20,5,4,purity,tree_opt,4,0.5975,0.0255,0.9907,25,1.0,0.545,0.0803,0.849,3.92,0.6363,-0.0124,0.044,0.0846,0.0949,dl85-depth2-leaf0 | dl85-depth2-leaf1,1.505
