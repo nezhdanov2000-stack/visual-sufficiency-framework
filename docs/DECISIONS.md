@@ -2,6 +2,10 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Decision (Gleb): no user study before submission
+
+There will be no study on people. The paper keeps its present position: it does not claim that one partition is easier to read, lists this under Limitations and leaves a reading study as future work. No text was changed for this decision. Consequence for the venue: the contribution rests on the certificate and the measurements alone, so a Q2 journal is the realistic target; this assessment is a judgement, not a checked fact.
+
 ## 2026-12-23 Result: optimal tree and SSD++ on the fixed grid, three small tables
 
 Computed today in a cloud container (4 cores, 13 minutes of wall time for all 76 jobs, 0 failed), setup of the entry below. Held-out means at B=32, in points, written as partial centres / optimal tree / SSD++. No paired test was run on these rows yet.
