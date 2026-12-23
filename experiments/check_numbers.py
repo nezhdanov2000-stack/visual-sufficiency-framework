@@ -294,7 +294,7 @@ def run(tex_path: Path) -> int:
     if round(100 * med(share)) != round(100 * med(share_rd)):
         ck.failures.append("tau: partial centres and disjoint rules no longer share the median; rewrite 'the same median'")
     m89 = f"{100 * med(share):.0f}"
-    ck.expect("abstract: median share", rf"a median of {m89}\\,\\% of their coverage over floors from 0.5 to 0.95")
+    ck.expect("abstract: median share", rf"hold a median of {m89}\\,\\% of their coverage, the same share as free disjoint rules")
     ck.expect("contributions: median share", rf"holds a median of {m89}\\,\\% of the coverage of all certified free rules")
     ck.expect("discussion: median share", rf"It holds a median of {m89}\\,\\% of everything certifiable")
     ck.expect("conclusion: median share", rf"a median of {m89}\\,\\% of the certifiable coverage")
