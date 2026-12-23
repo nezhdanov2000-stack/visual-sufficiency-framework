@@ -77,7 +77,7 @@ The search and the certificate are implemented in an open-source library with an
 
 \paragraph{Subgroup discovery.} Subgroup discovery \citep{klosgen1996,wrobel1997,herrera2011,atzmueller2015} finds descriptions of row sets with an unusual target distribution. Representative methods are SD-Map \citep{atzmueller2006}, CN2-SD \citep{lavrac2004}, beam and best-first search in \texttt{pysubgroup} \citep{lemmerich2018}, diverse top-$k$ search (DSSD, \citealp{vanleeuwen2012}) and MDL-based rule sets and lists \citep{fischer2019,proenca2022}. DSSD and the MDL methods address redundancy among the top subgroups; a single partition addresses it structurally, since its cells cannot overlap. \citet{bach2025} limits the number of columns one subgroup description may use; a schema limits the columns of the whole description. The usual quality function is size times lift (WRAcc). Our task, maximum coverage subject to a purity floor, is a different objective; Section~\ref{sec:baselines} shows what the difference means in practice.
 
-\paragraph{Statistically sound pattern mining.} Valid corrections after a search include Bonferroni over the pattern space \citep{webb2007}, LAMP and Tarone's trick \citep{terada2013,llinares2015} and the exploratory/holdout split \citep{webb2007}; \citet{hamalainen2019} give a tutorial. Recent resampling methods control the family-wise error far more efficiently than a union bound: Westfall--Young permutation with pruning \citep{llinares2015}, unconditional tests \citep{pellegrina2019}, the most significant patterns by permutation \citep{pellegrina2020} and few-shot resampling \citep{pellegrina2024,pellegrina2026}. All of them test a different null hypothesis, namely that the target is independent of the pattern. Our certificate bounds a one-sided level, $\bar p_c\le\tau$, which a permutation null cannot address (Section~\ref{sec:validity} gives a counterexample). Closest in aim is subgroup selection in the statistical literature \citep{reeve2023,muller2025}: a region of a continuous covariate space on which the regression function exceeds a threshold is selected with a uniform Type~I error guarantee, under smoothness or monotonicity of that function. Our guarantee concerns conjunctive cells of categorical columns, bounds the mean probability of every reported cell without a shape assumption, and holds for every threshold at once. \citet{schnell2023} asks a related question with a treatment contrast in place of a purity floor.
+\paragraph{Statistically sound pattern mining.} Valid corrections after a search include Bonferroni over the pattern space \citep{webb2007}, LAMP and Tarone's trick \citep{terada2013,llinares2015} and the exploratory/holdout split \citep{webb2007}; \citet{hamalainen2019} give a tutorial. Recent resampling methods control the family-wise error far more efficiently than a union bound: Westfall--Young permutation with pruning \citep{llinares2015}, unconditional tests \citep{pellegrina2019}, the most significant patterns by permutation \citep{pellegrina2020} and few-shot resampling \citep{pellegrina2024,pellegrina2026}. All of them test a different null hypothesis, namely that the target is independent of the pattern. Our certificate bounds a one-sided level, $\bar p_c\le\tau$, which a permutation null cannot address (Online Resource~1, Section~S12, gives a counterexample). Closest in aim is subgroup selection in the statistical literature \citep{reeve2023,muller2025}: a region of a continuous covariate space on which the regression function exceeds a threshold is selected with a uniform Type~I error guarantee, under smoothness or monotonicity of that function. Our guarantee concerns conjunctive cells of categorical columns, bounds the mean probability of every reported cell without a shape assumption, and holds for every threshold at once. \citet{schnell2023} asks a related question with a treatment contrast in place of a purity floor.
 
 \paragraph{Controlled visual exploration.} False discoveries during interactive exploration are studied by \citet{zhao2017} and \citet{zgraggen2018}; visual subgroup discovery by VIKAMINE \citep{atzmueller2005}; intersectional subgroup analysis with significance by FairVis \citep{cabrera2019}. Displays of the cells of a multi-way table go back to mosaic plots \citep{friendly1994}. We claim no novelty for the display.
 
@@ -103,18 +103,13 @@ A grid may occupy at most $\lfloor N/10\rfloor$ cells. When it does not fit, the
 
 \subsection{Partial centres}\label{sec:partial}
 
-Requiring every centre to fix every column of its schema loses coverage. Figure~\ref{fig:mechanism} shows why: a group defined by one condition, $A=a_1$, appears on the grid of $(A,B)$ as three separate cells that cost six conditions.
+Requiring every centre to fix every column of its schema loses coverage. Figure~S3 in Online Resource~1 shows why: a group defined by one condition, $A=a_1$, appears on the grid of $(A,B)$ as three separate cells that cost six conditions.
 
 \begin{definition}[Partial centre]\label{def:partial}
 A \emph{partial centre} of a schema $S$ is a centre of the grid $G(S')$ for some non-empty $S'\subseteq S$. It fixes $|S'|$ columns of $S$, leaves the others free, and costs $|S'|$ conditions.
 \end{definition}
 
 The partial centres of a schema are exactly the free rules whose columns lie in that schema. The notion itself is not new: in the data cube of the columns of $S$ \citep{gray1997}, a partial centre is an aggregate cell, and OLAP work uses such cells to explain where an aggregate comes from \citep{sarawagi1999}. Keeping only the cells whose aggregate passes a threshold is the iceberg cube \citep{beyer1999,han2001}, whose threshold may be set on an average as well as on a count; a partial centre selected by observed purity is exactly a cell of such a cube, with the target share as the average and $m$ as the count. What is specific here is that the candidates are restricted to one schema, packed without overlap, and certified by a threshold corrected for the whole search, which iceberg cubes do not consider; the certification needs no new hypotheses.
-
-\begin{figure}[tbp]\centering
-\includegraphics[width=0.92\linewidth]{fig_mechanism_crop.pdf}
-\caption{Why fixing every column costs conditions (schematic). Each occupied cell is one sphere, green when its purity is at least $\tau$; a partial centre is a green line through its member cells. Left: on the grid of $(A,B)$ the group $A=a_1$ is three full cells, six conditions. Middle: the same group as one partial centre, one condition. Right: on a schema $(A,B,C)$ one condition fixes a plate and two conditions fix a rod; together they cost three conditions, against 36 for the same rows as full cells.}\label{fig:mechanism}
-\end{figure}
 
 \paragraph{Disjoint packing.} Partial centres of different sub-schemas may overlap. We select a disjoint set greedily: candidates are ordered by more positives, then fewer conditions, then fewer rows, and a candidate is taken if it shares no row with those already taken. The coverage of $S$ with partial centres is $\cov_p(S)=\sum_{c\ \mathrm{chosen}}k_c/P\ge\cov(S)$, since every full cell is a candidate. A union of disjoint groups, each of purity at least $\tau$, has purity at least $\tau$. Under a budget of $B$ conditions the packing becomes budgeted maximum coverage over disjoint candidates, for which we use the cost-effectiveness greedy of \citet{khuller1999}. Online Resource~1 (Section~S3) compares the greedy with the exact optimum.
 
@@ -159,8 +154,6 @@ Then, with $\lambda=\alpha/T$, the probability that some cell $c\in\mathcal{T}$ 
 
 \paragraph{Why the first condition matters.} Without $k\ge\lceil n\tau\rceil+1$ the binomial test is anti-conservative for heterogeneous rows. Take $n=3$, $\tau=0.01$ and level $0.0298$: the binomial threshold is $k=1$, but rows with $p=(0.03,0,0)$, whose mean is $0.01$, give $\Pr(k\ge1)=0.03$, above the level.
 
-\paragraph{Numerical safety.} In the implementation the first condition is evaluated in exact rational arithmetic and the second at level $\lambda(1-10^{-9})$, so floating-point rounding can only withhold a certificate, never grant one.
-
 \subsection{What the guarantee says and what it assumes}
 
 \paragraph{The estimand.} The theorem bounds $\bar p_c$, the average conditional success probability of the rows that fall in the cell, given all the columns. It is not a statement about a population share $\Pr(z=1\mid\text{cell})$; that would require the rows to be a sample from a population and would add the variability of the cell's membership. On a generated table (\ds{nursery}, \ds{mushroom}, the chess endgame tables) there is no sampling at all, and the certificate is a statement about the generating model.
@@ -175,13 +168,9 @@ Then, with $\lambda=\alpha/T$, the probability that some cell $c\in\mathcal{T}$ 
 
 \paragraph{Row sets, not descriptions.} Two descriptions of the same rows are one hypothesis. The set of distinct row sets is the smallest family the search can be held to: a cell the search can return but the family omits would have no error budget.
 
-\paragraph{Why a union bound.} Product-type bounds (\v{S}id\'ak) and step-down procedures that assume positive dependence do not apply, because cells of different grids overlap in every way the columns allow. Holm's step-down is valid and never weaker, but its decision for one cell depends on the $p$-values of all the others, so a cell would no longer have a threshold of its own and the simultaneity over $\tau$ would be lost. Its gain would also be small: a handful of rejections against thousands of hypotheses.
+\paragraph{Why a union bound and not a permutation test.} Holm's step-down is valid and never weaker, but under it a cell has no threshold of its own and the simultaneity over $\tau$ is lost; product-type bounds do not apply to overlapping cells (Online Resource~1, Section~S12). A permutation of the target tests independence, not $\bar p_c\le\tau$: Section~S12 shows a cell of purity $0.85$ that a Westfall--Young procedure flags at any floor.
 
-\paragraph{Why not a permutation test.} A permutation of the target tests independence, not $\bar p_c\le\tau$. Section~\ref{sec:validity} shows a cell of purity $0.85$ that a Westfall--Young procedure flags at any floor.
-
-\paragraph{Tarone's reduction.} Cells too small to reach the threshold even when all their rows are positive can be removed from the count. Proposition~S1 in Online Resource~1 (Section~S7) states and proves what this keeps and what it loses.
-
-The reduction has two costs. Floors below $\tau_0$ are not covered. And $\tau_0$ must be chosen without the target, which rules out the natural choice, the base rate. Its gain is small because it enters the threshold only logarithmically: on \ds{titanic} at $\tau=0.9$, $K=314$ of the $T=3\,102$ row sets are testable, and the smallest certifiable pure cell falls from 105 rows to 84. We report results under Tarone's reduction next to the family bound but do not use it by default.
+\paragraph{Tarone's reduction.} Cells too small to reach the threshold even when all their rows are positive can be removed from the count. Proposition~S1 in Online Resource~1 (Section~S7) states and proves what this keeps and what it loses. Its gain is small, because it enters the threshold only logarithmically (on \ds{titanic} at $\tau=0.9$ the smallest certifiable pure cell falls from 105 rows to 84), and it gives up the floors below a fixed $\tau_0$; we report it next to the family bound but do not use it by default (Section~S12).
 
 \subsection{The price of the certificate}\label{sec:price}
 
@@ -206,12 +195,7 @@ Figure~S1 and Table~S5 in Online Resource~1 give the power. A pure cell is certi
 
 \subsection{Data}\label{sec:data}
 
-The study uses seventeen real tables with pinned SHA-256 hashes and recorded preprocessing (Table~\ref{tab:data}) and three planted designs.
-
-\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Datasets and settings, one row per target value. $\tau$/base is the smallest ratio of a purity floor to the base rate of that target. Last column: $\tau$ / $m$ / number of repeats of the 5-fold split.}\label{tab:data}
-\input{tables/datasets}
-\end{table}
+The study uses seventeen real tables with pinned SHA-256 hashes and recorded preprocessing (Table~S12 in Online Resource~1) and three planted designs.
 
 \begin{itemize}
 \item \textbf{Observational tables:} \ds{adult}, \ds{hmda}, \ds{credit}, \ds{resume}, \ds{titanic}, \ds{splice} and three small clinical tables.
@@ -222,7 +206,7 @@ The real tables give 21 configurations under observed-purity selection (\ds{tita
 
 \subsection{Folds, floors and budget}
 
-\paragraph{Folds.} Repeated stratified 5-fold cross-validation, with the repeats of Table~\ref{tab:data}, identical across methods so that differences are paired. Everything that is fitted (the capacity rule, level merging, the family size $T$) is computed on the training fold. The chosen groups are carried to the held-out rows through the fitted partition.
+\paragraph{Folds.} Repeated stratified 5-fold cross-validation, with the repeats of Table~S12 (Online Resource~1), identical across methods so that differences are paired. Everything that is fitted (the capacity rule, level merging, the family size $T$) is computed on the training fold. The chosen groups are carried to the held-out rows through the fitted partition.
 
 \paragraph{Floors.} The purity floor of each configuration was set by hand from $\{0.3,0.5,0.7,0.9\}$ when its table entered the study, with the aim of a floor well above the base rate: $\tau$ is at least twice the base rate on 17 of the 21 configurations. The size floor is $m=1$ on the UCI and clinical tables and $m=20$ on the seven external tables and the two PMLB tables. No configuration's $\tau$ or $m$ was changed after the commit that introduced it. Because the floors were set by hand, Section~\ref{sec:grid} repeats the main comparison on one fixed grid of floors for every table.
 
@@ -273,9 +257,7 @@ The results are in four parts: the certificate is valid (\ref{sec:validity}); wh
 
 \paragraph{Pure noise.} On tables whose target is independent of the columns, a certificate that corrects only within one schema certifies a false cell in 67\,\% of 1\,000 runs (95\,\% interval 64--70\,\%). The family certificate certifies none in 1\,000 runs, so its rate is below 0.4\,\% at 95\,\% confidence.
 
-\paragraph{Planted signal.} In a simulation with eight three-level columns, a true centre at purity $0.95$, a cell at exactly $\tau=0.8$ and a background of $0.10$, the certificate finds the true centre in 1\,\% of the runs at $N=500$, 57\,\% at $N=1\,000$, 99.5\,\% at $N=2\,000$ and 100\,\% from $N=5\,000$ (200 runs per size). It makes one false certificate in the 1\,200 runs, at the cell that sits exactly on the floor. The per-schema certificate has more power at $N=500$ ($0.75$), which is what its 67\,\% false-certificate rate buys.
-
-\paragraph{A permutation null answers a different question.} On a design with a cell of purity $0.85$ over a background of $0.10$, the Westfall--Young adjusted $p$-value of that cell is below $0.01$ in every run. At $\tau=0.9$ the certificate never certifies it, which is correct: the cell is associated with the target but is below the floor.
+\paragraph{Planted signal and a permutation null.} Online Resource~1 (Section~S12) reports two simulations. With a planted centre of purity $0.95$ the certificate finds it in 57\,\% of the runs at $N=1\,000$ and in 99.5\,\% at $N=2\,000$, and makes one false certificate in 1\,200 runs, at a cell that sits exactly on the floor. On a design with a cell of purity $0.85$, a Westfall--Young procedure flags that cell in every run; at $\tau=0.9$ the certificate never certifies it, which is correct.
 
 \paragraph{Held-out rows.} Under certified selection the held-out union reaches $\tau$ in 97\,\% of the splits for every grid and rule method; under observed-purity selection the shares are 79\,\% (full grid), 79\,\% (partial centres), 77\,\% (disjoint rules) and 60\,\% (overlapping rules) (Table~\ref{tab:counts}). At $B=32$ partial centres reach $\tau$ in every split on nine of the ten certified configurations and in 76\,\% of the splits on \ds{mlc\_churn}. A held-out share is a check, not a test of Theorem~\ref{thm:cert}: the theorem bounds the mean probability of the training rows of a cell, and a cell whose mean is just above $\tau$ falls below $\tau$ on a held-out fold about half the time without any certificate being false.
 
@@ -290,23 +272,11 @@ The results are in four parts: the certificate is valid (\ref{sec:validity}); wh
 \caption{Certified coverage on all rows against the purity floor, $\alpha=0.05$, for the 15 (table, target value) pairs whose certificate is non-empty at some floor. \emph{Union}: all certified free cells, no budget; this is the ceiling. \emph{Union, Tarone}: the same under Proposition~S1 of Online Resource~1 with $\tau_0=0.5$. At budget $B=32$: free disjoint rules, one schema with partial centres (largest $d$ of the configuration, and $d\le2$) and the full grid.}\label{fig:tau}
 \end{figure}
 
-\paragraph{The right to move the floor costs little.} Tarone's reduction at $\tau_0=0.5$, which gives up the floors below $0.5$, raises the union at 26 of the 105 non-empty (pair, floor) points, by at most 5.3 points except on two small clinical tables at $\tau=0.85$ (\ds{breast\_cancer\_wisconsin}, $+21.2$ points, and \ds{thyroid\_recurrence}, where the family bound is empty and the reduction is not).
+\paragraph{The certificate certifies more than a holdout split.} On the same folds, partial centres certified by the exploratory/holdout split cover less on nine of the ten configurations where the family bound certifies anything (mean 31 against 40 points at $B=32$), and their held-out union reaches $\tau$ in 49\,\% of the splits, against 97\,\% under the family bound (Table~S2 and Section~S12 of Online Resource~1). The split has one advantage: it is a valid certificate for every method, trees included.
 
-\paragraph{The certificate certifies more than a holdout split.} Table~S2 (Online Resource~1) runs the exploratory/holdout split on the same folds: half of the training fold proposes groups under observed-purity selection, and the other half tests each proposed group once at $\alpha/T_B$. On the ten configurations where the family bound certifies anything, partial centres certified by the split cover less on nine (mean 31 against 40 points at $B=32$). The held-out union of the split-certified groups reaches $\tau$ in 49\,\% of the splits, against 97\,\% under the family bound. Two things explain the gap: the proposing half sees half of the rows, and $T_B$ counts every distinct proposal of every budget, not ten. The split has one advantage: it is a valid certificate for every method, trees included.
+\paragraph{More than four columns are rarely needed.} Nothing in Theorem~\ref{thm:cert} depends on the limit of four conditions; a larger maximum $D$ adds candidate cells but also enlarges $T$. With the family recomputed for each $D$ (Table~S6 and Section~S12 of Online Resource~1), the best coverage is reached at $D\le4$ on nine of the ten configurations. On \ds{adult} coverage peaks at $D=4$ (51.8\,\%) and falls to 48.6\,\% with all twelve columns. A fifth column helps on one generated table, \ds{nursery} (priority), by 7.9 points. On \ds{connect\_4} $D=5$ is beyond computation, so whether four columns are enough there is not known.
 
-\paragraph{More than four columns are rarely needed.}\label{sec:maxd} Nothing in Theorem~\ref{thm:cert} depends on the limit of four conditions. A larger maximum $D$ adds candidate cells but also enlarges $T$, which raises every threshold. Table~S6 in Online Resource~1 measures the net effect, with the family recomputed for each $D$ and stopping rules that were fixed before the run and do not read the target. One stopping rule is a proof: if the largest cell of exactly $D$ columns is smaller than the smallest pure cell the certificate accepts at $\alpha/T_D$, no cell of $D$ or more columns can be certified.
-
-\begin{itemize}
-\item On nine of the ten configurations the best coverage is reached at $D\le4$, and on five of them at $D\le3$.
-\item A larger family can cost more than it adds: on \ds{adult} coverage peaks at $D=4$ (51.8\,\%) and falls to 48.6\,\% with all twelve columns.
-\item A fifth column helps on one generated table: \ds{nursery} (priority) gains 7.9 points (82.4 to 90.3\,\%), and the proof shows that a sixth adds nothing.
-\item On \ds{connect\_4} the fourth column still adds 9.5 and 5.2 points and $D=5$ is beyond computation, so whether four columns are enough there is not known.
-\item The nine configurations whose certificate is empty at $D=4$ are empty at every $D$ that was computed.
-\end{itemize}
-
-\paragraph{Two large recorded tables.}\label{sec:large} At $\tau=0.9$ the certificate is non-empty in the main study only on generated tables. To see whether that is a property of the certificate or of the tables, we added every PMLB classification table with $N\ge50\,000$ that records observations and was not already in the study: \ds{fars} (100\,968 persons in fatal crashes; thirteen columns recorded after the outcome were dropped) and \ds{shuttle} (58\,000 rows). The targets are every class with a share between 5 and 50\,\%. \emph{One caveat cannot be removed}: the two tables were chosen after a screen that looked at the target, so they are kept out of all counts in this paper except the pooled tests of Section~\ref{sec:onepartition}, where they are named.
-
-Under certified selection 7 of the 14 configurations are informative (Table~S7 in Online Resource~1), and the held-out union of every grid and rule method reaches $\tau$ in every split. So at $\tau=0.9$ the certificate is non-empty on two recorded tables and three targets. Two limits apply: \ds{shuttle} is an easy table on which every method covers 74--100\,\%, and on \ds{fars} at $\tau=0.9$ the certificate holds only 8.8--9.3\,\% of the fatal class. The comparisons between methods on these tables agree with the main study and are summarised in Online Resource~1 (Section~S5).
+\paragraph{Two large recorded tables.} At $\tau=0.9$ the certificate is non-empty in the main study only on generated tables. To see whether that is a property of the certificate or of the tables, two recorded PMLB tables with $N\ge50\,000$ were added, \ds{fars} and \ds{shuttle} (Online Resource~1, Sections~S5 and~S12). Under certified selection 7 of their 14 configurations are informative, so at $\tau=0.9$ the certificate is non-empty on two recorded tables and three targets. Two limits apply: \ds{shuttle} is an easy table on which every method covers 74--100\,\%, and on \ds{fars} at $\tau=0.9$ the certificate holds only 8.8--9.3\,\% of the fatal class. \emph{One caveat cannot be removed}: the two tables were chosen after a screen that looked at the target, so they are kept out of all counts in this paper except the pooled tests of Section~\ref{sec:onepartition}, where they are named.
 
 \subsection{How much of the certified free rules one partition holds}\label{sec:onepartition}
 
@@ -319,29 +289,24 @@ Under certified selection 7 of the 14 configurations are informative (Table~S7 i
 \item The share is governed by the number of columns of the schema: the median is 0 with one column, 64\,\% with two, 86\,\% with three, and the full schema adds 3.6 points more.
 \end{itemize}
 
-\paragraph{Held-out comparison under a budget.} Table~\ref{tab:counts} counts the paired comparisons, Table~\ref{tab:cert32} gives the coverage at $B=32$ under certified selection (Table~S10 in Online Resource~1 under observed-purity selection), and Figure~S2 in Online Resource~1 shows four tables against the budget.
+\paragraph{Held-out comparison under a budget.} Table~\ref{tab:counts} counts the paired comparisons, Tables~S13 and~S10 in Online Resource~1 give the coverage at $B=32$ per configuration under certified and under observed-purity selection, and Figure~S2 there shows four tables against the budget.
 
-\begin{table}[tbp]\centering\small
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Paired comparisons of held-out coverage over (configuration, budget) pairs; uninformative pairs left out. Left: descriptive mark $|t|\ge2$. Right: pairs that survive a Holm correction over the budgets of the same configuration at $0.05$. ``Certified'' and ``purity'' are the two selection rules; ``split'' is the holdout certificate of Section~\ref{sec:reach}. ``Gap closed'' is $(\cov_p-\cov)/(\cov_{\mathrm{rules}}-\cov)$ over pairs where disjoint rules beat the full grid by at least one point.}\label{tab:counts}
 \input{tables/counts}
-\end{table}
-
-\begin{table}[tbp]\centering\small
-\caption{Held-out coverage (\%) at $B=32$, certified selection, on the configurations where some method certifies anything. Marks: partial centres against the full grid (p\,vs\,g) and against disjoint rules (p\,vs\,r).}\label{tab:cert32}
-\input{tables/coverage_certified_B32}
 \end{table}
 
 \emph{Under certified selection} partial centres tie free disjoint rules in 45 of the 53 comparisons, win 2 and lose 6; after Holm they lose 3. They are never worse than the full grid and better in 18 comparisons. At $B=32$ they tie disjoint rules on 7 of the 10 configurations and lose 3. A tie is the expected result, since both methods certify from the same family. An independent re-implementation of the candidate families, without our library, gave the same picture on eight tables (77 ties, 2 wins, 0 losses over 79 comparisons).
 
 \emph{Under observed-purity selection} partial centres lose 21 of the 109 comparisons to free disjoint rules and win 5 (16 and 2 after Holm). The full grid loses 45. Partial centres close a median of 85\,\% of the gap between the full grid and disjoint rules. Their losses are almost all at $B\ge16$ (20 of 21), on the tables with the most columns to spare, where free rules keep adding small fragments from other columns after the four columns of the schema are exhausted. Under the certificate those fragments do not pass the threshold, and the losses go.
 
-\paragraph{Where the loss of a full grid comes from.} The planted \emph{two rules} design isolates it. At $N=20\,000$ the full grid holds 48\,\% of the positives at every budget: the second rule lies on two other columns, and as full cells of the four-column schema it would cost nine cells of four conditions, more than $B=32$. Free rules hold 90\,\% with four conditions; the two rules overlap. Partial centres also hold 90\,\%, but spend 16 conditions, and free disjoint rules have the same coverage at every budget. The reason is disjointness: the two planted rules share the rows on which all four columns are at their planted levels, so a disjoint description takes one rule whole and writes the rest of the other as two three-condition and two four-condition groups. Under certified selection the four-condition groups are not certified on every split, and both disjoint methods stop at 83\,\% against 90\,\% for overlapping rules. On the \emph{grid} and \emph{xor} designs partial centres cover exactly what the full grid covers at every budget. The loss of a full grid comes from fixing every column, not from sharing the columns; what partial centres still pay on this design is the price of disjointness, and free disjoint rules pay the same.
+\paragraph{Where the loss of a full grid comes from.} The planted \emph{two rules} design isolates it (Online Resource~1, Section~S12). At $N=20\,000$ the full grid holds 48\,\% of the positives at every budget, because the second rule lies on two other columns. Partial centres hold 90\,\%, as overlapping free rules do, and free disjoint rules have the same coverage as partial centres at every budget. Under certified selection both disjoint methods stop at 83\,\% against 90\,\% for overlapping rules, the price of disjointness. On the \emph{grid} and \emph{xor} designs partial centres cover exactly what the full grid covers. The loss of a full grid comes from fixing every column, not from sharing the columns.
 
 \paragraph{Where one partition still loses: \ds{connect\_4}.} Five of the six certified losses are on \ds{connect\_4} ($67\,557\times42$). For the target \ds{win} at $\tau=0.9$ and $B=32$, partial centres cover 27\,\% against 34\,\% for disjoint rules; for \ds{loss} at $\tau=0.7$, 6\,\% against 12\,\%. Forty-two columns offer many pure four-condition rules on different columns, and one schema cannot hold them. The sixth loss is \ds{nursery} (priority) at $B=32$: 61 against 67 points. On \ds{chess}, with 36 columns, partial centres and disjoint rules tie at 81\,\% where the full grid has 57\,\%.
 
 \paragraph{Tests across tables.} The counts above are over comparisons, which share splits within a table. Table~\ref{tab:tests} takes the table as the unit.
 
-\begin{table}[tbp]\centering\small
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Partial centres against other methods at $B=32$, with the table as the unit: tables on which partial centres are better / equal / worse, mean difference in points, and the Holm-adjusted $p$-value of an exact Wilcoxon signed-rank test. ``Study'': the tables of the main study. ``Pooled'': the fixed grid of floors (Section~\ref{sec:grid}) pooled with \ds{fars} and \ds{shuttle}.}\label{tab:tests}
 \begin{tabular}{lllccc}
 \toprule
@@ -375,12 +340,7 @@ Three readings follow.
 \item \emph{The certified tie is an absence of evidence, not evidence of equality.} With eight tables an exact two-sided test reaches $0.05$ only when at least six differences are non-zero and all of one sign.
 \end{itemize}
 
-\paragraph{Compactness.}\label{sec:compact} A budget bounds the length of a description; Table~\ref{tab:compact} reports what the methods actually spend at $B=32$.
-
-\begin{table}[tbp]\centering\small
-\caption{Compactness at $B=32$ over the informative configurations, means over all splits: held-out coverage, conditions spent, groups, distinct columns named, and \emph{grids}, the smallest number of schemas of at most four columns that together contain the columns of every group (below 1 when some splits select nothing). ``Split'': the holdout certificate.}\label{tab:compact}
-\input{tables/compactness_splits_B32}
-\end{table}
+\paragraph{Compactness.}\label{sec:compact} A budget bounds the length of a description; Table~S14 in Online Resource~1 reports what the methods actually spend at $B=32$.
 
 \begin{itemize}
 \item \emph{Observed-purity selection.} Partial centres reach 94\,\% of the coverage of free disjoint rules ($0.46$ against $0.49$) with 74\,\% of the conditions ($16.4$ against $22.3$) and fewer than half of the columns ($3.7$ against $8.0$). The free disjoint rules would need $3.8$ grids to be shown and fit one grid on 18\,\% of the splits.
@@ -389,14 +349,7 @@ Three readings follow.
 \end{itemize}
 The certificate removes most of the small fragments on which free disjoint rules spend their extra columns, and with them most of the compactness gap. What remains under the certificate is a smaller description at equal coverage, but not a significantly smaller one. The column count of a grid method is bounded by four by construction, so the count of grids measures how much of that bound is used, not whether one grid is easier to read.
 
-\paragraph{The result does not depend on the hand-set floors.}\label{sec:grid} The comparison was repeated on one grid of floors for every table: each of the 19 (table, target value) pairs at $\tau\in\{0.7,0.9\}$, and under observed-purity selection also at $m\in\{1,20\}$ (Tables~S8 and~S9 in Online Resource~1).
-
-\begin{itemize}
-\item \emph{Certified selection} (18 informative configurations, 94 comparisons). Partial centres tie free disjoint rules in 76 comparisons, win 11 and lose 7 (84, 6 and 4 after Holm). The losses are the same as before: \ds{connect\_4} and \ds{nursery} (priority) at $B=32$. The held-out union reaches $\tau$ in 98\,\% of the splits. At $\tau=0.7$ the certificate is non-empty on 12 of the 19 pairs, among them three observational tables that are empty at the floors of the study.
-\item \emph{Observed-purity selection} (73 informative configurations, 373 comparisons). Partial centres lose to free disjoint rules in 62 comparisons and win 39 (45 and 25 after Holm); they are better than the full grid in 109 and never worse.
-\item \emph{The size floor matters more than the method.} At $\tau=0.9$ mean net coverage goes from 8, 0 and $-15$ points (full grid, partial centres, disjoint rules) at $m=1$ to 20, 19 and 19 at $m=20$. With $\tau=0.9$ and $m=1$ no method keeps its promise: the held-out union reaches $\tau$ in 60, 55 and 46\,\% of the splits.
-\end{itemize}
-The comparisons with the optimal tree, SSD++ and the WRAcc lists were not repeated on the fixed grid and remain conditional on the hand-set floors.
+\paragraph{The result does not depend on the hand-set floors.}\label{sec:grid} The comparison was repeated on one grid of floors for every table: each of the 19 (table, target value) pairs at $\tau\in\{0.7,0.9\}$, and under observed-purity selection also at $m\in\{1,20\}$ (Tables~S8 and~S9 and Section~S12 of Online Resource~1). Under certified selection partial centres tie free disjoint rules in 76 of the 94 comparisons, win 11 and lose 7, and the losses are the same as before. Under observed-purity selection they are better than the full grid in 109 of 373 comparisons and never worse, and against free disjoint rules they win 39 and lose 62. The comparisons with the optimal tree, SSD++ and the WRAcc lists were not repeated on the fixed grid and remain conditional on the hand-set floors.
 
 \subsection{Against trees and rule lists}\label{sec:baselines}
 

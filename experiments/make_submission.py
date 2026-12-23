@@ -9,8 +9,8 @@ sources from it, so the two cannot drift:
   citations in the `sn-basic` style);
 * title, authors, affiliation, abstract and keywords go into the class's
   front-matter commands;
-* every `\\input{tables/<name>}` becomes `\\input{tab_<name>}` and the file is
-  copied next to the article, because the journal accepts no subfolders;
+* every `\\input{tables/<name>}` is replaced by the table itself, set small enough
+  for the narrower text block (the journal accepts no subfolders);
 * the figures are copied as Fig1.pdf, Fig2.pdf, ... in the order they appear;
 * the Reproducibility and Declarations sections become the class's back
   matter ("Statements and Declarations"), with the statements that only the
@@ -142,14 +142,27 @@ def convert(source: str) -> Tuple[str, Dict[str, str], Dict[str, str]]:
     code = (r"The library, the experiment scripts and the cached per-split results are archived at "
             r"\authorinput{Zenodo DOI of the code archive} under the MIT licence. " + reproducibility)
 
+    # Tables are written into the article itself (no subfolder, no extra
+    # file). The text block of the class is narrower than the article's, so
+    # every tabular is set in a smaller size with tighter columns (the class
+    # redefines tabular, so a scaling box cannot be used).
     tables: Dict[str, str] = {}
 
     def table(match: "re.Match[str]") -> str:
-        name = match.group(1)
-        tables[f"tab_{name}.tex"] = f"tables/{name}.tex"
-        return f"\\input{{tab_{name}}}"
+        return (PAPER / "tables" / f"{match.group(1)}.tex").read_text(encoding="utf-8").strip()
 
     body = re.sub(r"\\input\{tables/([A-Za-z0-9_]+)\}", table, body)
+
+    def fit(match: "re.Match[str]") -> str:
+        columns = re.match(r"\\begin\{tabular\}\{([^}]*)\}", match.group(0))
+        wide = columns is not None and len(re.findall(r"[lcr]", columns.group(1))) >= 8
+        size = "\\fontsize{6.8}{8.2}\\selectfont\\setlength{\\tabcolsep}{1.5pt}" if wide else \
+            "\\fontsize{7.5}{9}\\selectfont\\setlength{\\tabcolsep}{2.5pt}"
+        # the widest table still exceeds the line by about 19pt: centre the excess
+        shift = "\\hspace*{-10pt}" if wide else ""
+        return size + "%\n" + shift + match.group(0)
+
+    body = re.sub(r"\\begin\{tabular\}.*?\\end\{tabular\}", fit, body, flags=re.S)
 
     figures: Dict[str, str] = {}
     number = 0

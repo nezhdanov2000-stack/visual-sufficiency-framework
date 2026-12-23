@@ -146,3 +146,20 @@ Reason: at the floors of the study the certificate is empty on 9 of 19 configura
 - Commands: `python experiments/weighted_certificate.py --only mlc_churn,wa_churn,credit`, then `--skip connect_4`, then `--null 1000`, then `--summary`.
 - Reported whatever the outcome: coverage of the union of certified free cells under both certificates at the study floor of every pair; the number of pairs empty under each; over all (pair, floor) points the counts weighted higher / equal / lower, the mean difference, the largest gain and the largest loss.
 - "Gain" that justifies the next step (held-out comparison under a budget, text in the paper): the weighted certificate is non-empty at the study floor on at least 2 of the 9 pairs that are empty now, or the mean difference over the non-empty points is at least +2 points. Otherwise the result goes to the Online Resource as a negative finding and the paper keeps the uniform certificate.
+
+## 2026-12-23 Springer-class article cut from 28 to 25 pages (JIIS limit)
+
+Checked now: `paper/submission/sn-article.pdf` is 25 pages with no undefined reference; `check_numbers.py` 126 found, 0 missing; `pytest` 609 passed, 2 skipped.
+
+Moved word for word from `main_readable.tex` to Online Resource 1, Section S12 (only references to items now inside the Online Resource were changed):
+
+- Table of datasets and settings (now Table S12); Table of held-out coverage under certified selection (Table S13); Compactness table (Table S14); the schematic figure of partial centres (Figure S3).
+- Paragraphs: "Why a union bound", "Planted signal", "A permutation null answers a different question", "The certificate certifies more than a holdout split", "More than four columns are rarely needed" with its list, "Two large recorded tables" (both paragraphs), "The result does not depend on the hand-set floors" with its list, "Where the loss of a full grid comes from", "Numerical safety", the second paragraph on Tarone's reduction, "The right to move the floor costs little".
+
+Each moved paragraph left a shorter paragraph in the article that keeps its headline numbers, including the losses (adult falling with more columns, connect_4 unknown at D=5, the caveat on the two large tables, 7 losses on the fixed grid, 83 % against 90 % under disjointness). Not moved: abstract, introduction, Theorem 1 and its proof, Limitations.
+
+Other changes of the same date:
+
+- Section 6.4 and the Discussion now open with what the certificate gives that the compared methods do not; the numbers are those of Tables "counts", "tests" and "baselines".
+- Related work: added Reeve, Cannings and Samworth (2023) and Mueller et al. (2025) on subgroup selection with Type I error control, and Bach (2025). Not verified: the page range of the Annals paper and the DOI of the JRSSB paper (left out).
+- `make_submission.py` writes the tables into the article in a smaller size; the n_min table still exceeds the line by about 19 pt, centred into the margins.
