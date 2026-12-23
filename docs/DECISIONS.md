@@ -2,6 +2,18 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Pre-registration: optimal tree and SSD++ on the fixed grid of floors, small tables first
+
+Fixed before the run (this commit precedes any result):
+
+- Purpose: Section 6.3 says the comparisons with the optimal tree and SSD++ "were not repeated on the fixed grid and remain conditional on the hand-set floors". This run removes that condition or shows that it matters.
+- Tables, in this order: `mlc_churn`, `wa_churn`, `credit` (the small tables named in the project rules). Nothing else is run in the cloud.
+- Configurations: the committed plans of `experiments/run_jobs.py`, unchanged: plan `grid` (observed purity, tau in {0.7, 0.9} x m in {1, 20}) and plan `grid_certified` (tau in {0.7, 0.9}, the table's own m). Folds, repeats, D=4 and budgets as committed. Seed 0.
+- Methods added to the existing per-split cache: `ssdpp` and `tree_opt`, with the committed settings of `experiments/baselines.py` (SSD++: beam 30, at most 40 rules, depth <= 4, minimum support m; DL8.5: depth <= 4, class weights 1 : tau/(1-tau), 600 s limit per fit). Core methods already cached are not recomputed.
+- Commands: `python experiments/run_jobs.py plan --stage core,ssdpp,tree_opt` (and `--plan grid_certified`), then `run --stage ssdpp,tree_opt --only mlc_churn,wa_churn,credit` for each plan.
+- Reported whatever the outcome, per configuration at B=32: held-out coverage and net coverage of partial centres, the optimal tree and SSD++, the share of tree fits that hit the time limit, and whether the sign of the difference agrees with the hand-set-floor result of Table "baselines" (optimal tree and SSD++ ahead on net coverage; partial centres ahead or level on coverage).
+- Rule for the heavy run on the Linux desktop (all 19 pairs): it is proposed to Gleb if the three small tables finish within the time limits on most fits. The decision is Gleb's. A reversal of sign on a small table is reported as such, not tuned away.
+
 ## 2026-12-23 Result: partial centres on the planted designs; a reproducibility bug in the summary
 
 Computed today in a cloud container (seed 0, setup of the entry below, committed before the run):
