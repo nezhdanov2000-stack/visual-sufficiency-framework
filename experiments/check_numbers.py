@@ -455,13 +455,32 @@ def run(tex_path: Path) -> int:
     if pct(float(ch["cov_partial"])) == pct(float(ch["cov_rules_disjoint"])):
         ck.expect("chess tie", rf"partial centres and disjoint rules tie at {pct(float(ch['cov_partial']))}\\,\\% where the full grid has {pct(float(ch['cov_vsf']))}\\,\\%")
 
-    # planted designs (Sections 5.1, 6.3 and 6.4); partial centres were not run on them
+    # planted designs (Sections 5.1, 6.3 and 6.4)
     def syn(ds: str, method: str, budget: str, sel: str = "purity") -> Row:
         return next(r for r in cs if r["dataset"] == ds and r["selection"] == sel and r["method"] == method and r["budget"] == budget)
     budgets = ("1", "2", "4", "8", "16", "32")
     syn_methods = {r["method"] for r in cs if r["dataset"].startswith("synthetic")}
-    if syn_methods & {"vsf_partial", "rules_disjoint"}:
-        ck.failures.append("planted: partial centres or disjoint rules now run on the planted designs; rewrite 'were not run'")
+    if not {"vsf_partial", "rules_disjoint"} <= syn_methods:
+        ck.failures.append("planted: partial centres or disjoint rules are missing on the planted designs")
+    else:
+        ck.expect("planted: methods run", r"The full grid, partial centres, overlapping and disjoint free rules, the greedy chain and CART were run on them")
+        tr = "synthetic_two_rules_n20000"
+        tr_p = syn(tr, "vsf_partial", "32")
+        same = all(syn(tr, "vsf_partial", b, s)["coverage"] == syn(tr, "rules_disjoint", b, s)["coverage"]
+                   for b in budgets for s in ("purity", "certified"))
+        if same:
+            ck.expect("planted: two rules, partial centres",
+                      rf"Partial centres also hold {pct(float(tr_p['coverage']))}\\,\\%, but spend {int(round(float(tr_p['conditions_spent'])))} conditions, and free disjoint rules have the same coverage at every budget")
+        else:
+            ck.failures.append("planted: partial centres and disjoint rules no longer coincide on the two-rules design")
+        ck.expect("planted: two rules, certified",
+                  rf"both disjoint methods stop at {pct(float(syn(tr, 'vsf_partial', '32', 'certified')['coverage']))}\\,\\% against {pct(float(syn(tr, 'rules', '32', 'certified')['coverage']))}\\,\\% for overlapping rules")
+        if all(syn(d, "vsf_partial", b, s)["coverage"] == syn(d, "vsf", b, s)["coverage"]
+               for d in ("synthetic_grid", "synthetic_grid_n20000", "synthetic_xor", "synthetic_xor_n20000")
+               for b in budgets for s in ("purity", "certified")):
+            ck.expect("planted: grid and xor", r"On the \\emph\{grid\} and \\emph\{xor\} designs partial centres cover exactly what the full grid covers at every budget")
+        else:
+            ck.failures.append("planted: partial centres differ from the full grid on the grid or xor design")
     tr_g = {pct(float(syn("synthetic_two_rules_n20000", "vsf", b)["coverage"])) for b in budgets[1:]}
     tr_r = syn("synthetic_two_rules_n20000", "rules", "32")
     if len(tr_g) == 1:

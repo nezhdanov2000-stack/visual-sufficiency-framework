@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 import glob
 from pathlib import Path
-from typing import Dict
+from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -28,6 +28,18 @@ RESULTS = Path(__file__).resolve().parent / "results"
 METHOD_ORDER = ("vsf", "vsf_partial", "vsf_greedy", "rules_disjoint", "rules_pure", "rules", "ssdpp", "tree", "tree_opt", "wracc", "wracc_raw")
 MIN_INFORMATIVE = 0.01
 EXCLUDED: Dict[str, str] = {}
+
+
+#: File-name prefixes of the other configuration sets of compare_baselines.py
+#: (`CONFIG_SET_CSV_PREFIX`). Their files also match compare_*.csv but are
+#: summarised by pairwise_partial.py --config-set, never here.
+OTHER_SET_PREFIXES: Tuple[str, ...] = ("compare_grid_", "compare_large_real_")
+
+
+def paper_result_files(results: Path) -> List[str]:
+    """The compare_*.csv files of the paper's own configurations and of the planted designs, sorted."""
+    return sorted(f for f in glob.glob(str(results / "compare_*.csv"))
+                  if not Path(f).name.startswith(OTHER_SET_PREFIXES))
 
 
 def _mark(diff: pd.Series, se: pd.Series) -> pd.Series:
@@ -54,7 +66,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--budgets", type=int, nargs="+", default=[4, 8, 16])
     args = ap.parse_args()
-    files = sorted(glob.glob(str(RESULTS / "compare_*.csv")))
+    files = paper_result_files(RESULTS)
     if not files:
         raise SystemExit("no results/compare_*.csv yet")
     d = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)

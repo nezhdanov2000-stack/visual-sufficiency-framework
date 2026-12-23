@@ -2,6 +2,19 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Result: partial centres on the planted designs; a reproducibility bug in the summary
+
+Computed today in a cloud container (seed 0, setup of the entry below, committed before the run):
+
+- The 360 previously committed rows of the six `compare_synthetic_*.csv` files (old methods, both rules) were recomputed from scratch, because the cache format version had changed since they were made, and reproduce exactly (0 differences).
+- `two_rules`, N=20000, B=32, held-out coverage: full grid 48 %, overlapping rules 90 % (4 conditions), partial centres 90 % (16 conditions), disjoint rules 90 % (16 conditions). Certified: 48 / 90 / 83 / 83 %. Partial centres and disjoint rules coincide at every budget under both rules.
+- `grid` and `xor`, both N: partial centres equal the full grid at every budget.
+- Conclusion: the old sentence "both rules are partial centres of that schema at two conditions each" described the candidates, not the selection. The two planted rules overlap, so no disjoint method can take both; partial centres need 16 conditions, not 4, and lose 7 points to overlapping rules under the certificate. This is a loss and is now reported in Section 6.3 (EN and RU).
+- Deviation from the entry below: the holdout-split selection was also run on the planted designs, because `compare_baselines.py --synthetic` writes its csv only when all three selection rules are complete. No number in the paper uses those rows.
+- Bug found and fixed: `summarize_comparison.py` read every `compare_*.csv`, including the files of the fixed grid of floors and of fars/shuttle (`compare_grid_*`, `compare_large_real_*`). Rerunning the pipeline of PAPER.md therefore produced a different `comparison_summary.csv` and 7 failures in `check_numbers.py`. The script now skips those prefixes (test: `tests/test_summarize_files.py`); the regenerated summary equals the committed one on all 3492 old rows and adds 396 planted-design rows. Paper tables are unchanged.
+
+Not verified: nothing here was run on the Linux desktop; float formatting of `pairwise_partial.csv` differs in the last digits between machines (values equal within 1e-9), so the committed file was kept.
+
 ## 2026-12-23 Pre-registration: partial centres and disjoint rules on the planted designs
 
 Fixed before the run (this commit precedes any result):
