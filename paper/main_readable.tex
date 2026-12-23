@@ -46,7 +46,7 @@ Subgroup discovery \citep{klosgen1996,wrobel1997,atzmueller2015} looks for where
 \begin{itemize}
 \item \textbf{Some of the groups found are due to chance.} Among the many rules a search tries, some hold a high share of the target value by chance. The usual remedies are expensive: a Bonferroni correction over all the rules that can be written counts the same group of rows as many times as there are rules that describe it, and a holdout split gives up half of the rows \citep{webb2007}. Checking a found rule with a $\chi^2$ test or Fisher's exact test at $0.05$ ignores the search and tests association with the target rather than whether the share exceeds a floor.
 \item \textbf{The rules overlap.} Shared rows with the target value raise the purity of each rule but count once in their union, so the rules together can fall below the floor.
-\item \textbf{The rules use different columns.} Each has its own combination, so they cannot be brought into one contingency table.
+\item \textbf{The rules use different columns.} Each has its own combination, so in general they cannot be brought into one contingency table.
 \end{itemize}
 
 We ask two questions about \emph{free rules}, that is, the conjunctions of conditions that subgroup discovery returns.
@@ -85,7 +85,7 @@ The search and the certificate are implemented in an open-source library with an
 
 \subsection{Setting}
 
-The data are rows $i=1,\dots,N$ with categorical columns $X_{i1},\dots,X_{iM}$ and a binary target $z_i\in\{0,1\}$ with $P=\sum_i z_i$ positives. Numeric columns are binned once, on all rows, by quantiles of the column alone. The bins never read the target, so they neither leak held-out folds nor enter the family of Section~\ref{sec:certificate} as a choice. The analyst sets a \emph{purity floor} $\tau$ above the base rate $P/N$ and a \emph{size floor} $m$. Table~\ref{tab:notation} collects the terms used throughout.
+The data are rows $i=1,\dots,N$ with categorical columns $X_{i1},\dots,X_{iM}$ and a binary target $z_i\in\{0,1\}$ with $P=\sum_i z_i$ positives. Numeric columns are binned once, on all rows, by quantiles of the column alone. The bins never read the target, so they neither leak held-out folds nor enter the family of Section~\ref{sec:certificate} as a choice. The analyst sets a \emph{purity floor} $\tau$ above the base rate $P/N$ and a \emph{size floor} $m$. A limit $D$ bounds the number of columns of a schema and the number of conditions of a rule; nothing in the method depends on its value, and the experiments use $D=4$. Table~\ref{tab:notation} collects the terms used throughout.
 
 \begin{table}[tbp]\centering\small
 \caption{Terms and notation.}\label{tab:notation}
@@ -93,8 +93,8 @@ The data are rows $i=1,\dots,N$ with categorical columns $X_{i1},\dots,X_{iM}$ a
 \toprule
 term & meaning\\
 \midrule
-free rule & a conjunction of at most four conditions $\textit{column}=\textit{value}$\\
-schema $S$ & a set of at most four columns\\
+free rule & a conjunction of at most $D$ conditions $\textit{column}=\textit{value}$\\
+schema $S$ & a set of at most $D$ columns\\
 grid $G(S)$ & the partition of the rows by the joint value of the columns in $S$\\
 cell $c$ & one block of a grid, with $n_c$ rows and $k_c$ positives\\
 purity & $k_c/n_c$\\
@@ -112,10 +112,10 @@ comparison & one (configuration, budget) pair on which two methods are compared\
 Net coverage is the Lagrangian of ``cover the most positives subject to purity at least $\tau$'': a group at purity exactly $\tau$ adds nothing, and a union below $\tau$ scores negative.
 
 \begin{definition}[Grid, centre, coverage]
-For a schema $S\subseteq\{1,\dots,M\}$ with $|S|\le 4$, the grid $G(S)$ is the partition of the rows by the joint value of the columns in $S$, after the capacity rule of Section~\ref{sec:capacity}; it is the contingency table of the columns in $S$. The coverage of $S$ is $\cov(S)=\sum_{c\ \mathrm{centre}}k_c/P$.
+For a schema $S\subseteq\{1,\dots,M\}$ with $|S|\le D$, the grid $G(S)$ is the partition of the rows by the joint value of the columns in $S$, after the capacity rule of Section~\ref{sec:capacity}; it is the contingency table of the columns in $S$. The coverage of $S$ is $\cov(S)=\sum_{c\ \mathrm{centre}}k_c/P$.
 \end{definition}
 
-The \emph{full-grid search} scores every one of the $\binom{M}{d}$ schemas of each size $d\le4$ and returns $S^*_d=\arg\max_{|S|=d}\cov(S)$. Ties are broken by fewer centres, then by smaller mass, then by the best per-cell lower bound. Because the search is exhaustive, it finds pairs of columns that are informative jointly while neither is alone, which a greedy chain cannot \citep{krause2005}.
+The \emph{full-grid search} scores every one of the $\binom{M}{d}$ schemas of each size $d\le D$ and returns $S^*_d=\arg\max_{|S|=d}\cov(S)$. Ties are broken by fewer centres, then by smaller mass, then by the best per-cell lower bound. Because the search is exhaustive, it finds pairs of columns that are informative jointly while neither is alone, which a greedy chain cannot \citep{krause2005}.
 
 \subsection{Capacity rule}\label{sec:capacity}
 
@@ -141,7 +141,7 @@ The partial centres of a schema are exactly the free rules whose columns lie in 
 \paragraph{The relaxation is free in three respects.}
 \begin{enumerate}
 \item \emph{Computation.} The candidates of $S$ are centres of its sub-schemas, which the exhaustive search has already visited.
-\item \emph{Certificate.} Every candidate is a cell of a grid on at most four columns, hence a member of the family of Section~\ref{sec:certificate}. The certificate is unchanged.
+\item \emph{Certificate.} Every candidate is a cell of a grid on at most $D$ columns, hence a member of the family of Section~\ref{sec:certificate}. The certificate is unchanged.
 \item \emph{Display.} A partial centre is a union of cells of the same cube.
 \end{enumerate}
 
@@ -156,7 +156,7 @@ The partial centres of a schema are exactly the free rules whose columns lie in 
 
 \subsection{The family and the guarantee}
 
-Let $\mathcal{T}$ be the set of distinct row sets among the occupied cells of every partition the search can return: the grid of every schema with $|S|\le4$ and, where the capacity rule merged levels, the unmerged partition as well. Its size $T=|\mathcal{T}|$ is fixed once the columns are fixed. It does not depend on the target, on $\tau$ or on $m$.
+Let $\mathcal{T}$ be the set of distinct row sets among the occupied cells of every partition the search can return: the grid of every schema with $|S|\le D$ and, where the capacity rule merged levels, the unmerged partition as well. Its size $T=|\mathcal{T}|$ is fixed once the columns are fixed. It does not depend on the target, on $\tau$ or on $m$.
 
 \begin{theorem}[Family-wise certificate]\label{thm:cert}
 Conditionally on the columns, let the rows be independent with $\Pr(z_i=1)=p_i$. For a cell $c$ with rows $I_c$ let $\bar p_c=\frac1{n_c}\sum_{i\in I_c}p_i$ be the mean success probability of its rows. Let
@@ -529,9 +529,9 @@ A reader who needs neither the guarantee nor a single partition should prefer an
 
 \section{Conclusion}
 
-We asked two questions about free conjunctive rules of at most four conditions.
+We asked two questions about free conjunctive rules of at most $D$ conditions, with $D=4$ in the experiments.
 
-\emph{Which of them survive the search?} Those whose target count passes a threshold over the family of distinct row sets on at most four columns. The family is fixed before the target is read; the threshold is valid for heterogeneous rows and simultaneous in $\tau$. The certificate makes no false certification on pure noise where a per-schema correction makes one in 67\,\% of the runs, and it certifies more than a holdout split. Its price is logarithmic in the number of columns and heavy in purity: it is empty on tables of a few hundred rows.
+\emph{Which of them survive the search?} Those whose target count passes a threshold over the family of distinct row sets on at most $D$ columns. The family is fixed before the target is read; the threshold is valid for heterogeneous rows and simultaneous in $\tau$. The certificate makes no false certification on pure noise where a per-schema correction makes one in 67\,\% of the runs, and it certifies more than a holdout split. Its price is logarithmic in the number of columns and heavy in purity: it is empty on tables of a few hundred rows.
 
 \emph{How much of what survives fits one partition?} Nearly all: a median of 89\,\% of the certifiable coverage, and a tie with free disjoint rules in 45 of 53 comparisons, although across tables this is an absence of detectable difference rather than a shown equality. What does not fit lies on other columns of wide tables. The loss of a full grid comes from fixing every column, not from sharing the columns; partial centres remove it.
 
