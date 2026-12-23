@@ -30,6 +30,8 @@
 \externaldocument{main_readable}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
 
 \title{Online Resource 1\\[4pt]{\Large Certified Free Rules: the interactive tool, ablations, exact packing, computational cost and per-configuration tables}}
 \author{Gleb Nezhdanov \quad Thinzar Aung Win\\[3pt]
@@ -114,5 +116,103 @@ On \ds{fars} the optimal-tree solver stopped at its time limit in 43\,\% of the 
 \caption{Optimal tree (DL8.5, weights $1:\tau/(1-\tau)$) against partial centres and the coverage-tuned CART at $B=32$: held-out coverage and net coverage in points, the paired mark of partial centres against the optimal tree, and the share of splits on which a fit hit the time limit.}\label{tab:treeopt}
 \input{tables/tree_opt_B32}
 \end{table}
+
+
+\section{Tarone's reduction}\label{app:tarone}
+
+Section~\ref{sec:certificate} of the article describes the reduction; this section states and proves it.
+
+\begin{proposition}[Tarone's reduction for every floor above $\tau_0$]\label{prop:tarone}
+Fix $\tau_0\in(0,1)$ without reading the target. Call a cell $c\in\mathcal{T}$ \emph{testable} at level $\lambda$ if $k^*(n_c,\tau_0,\lambda)\le n_c$, let $m(\lambda)$ be the number of testable cells, and let $K$ be any number, computed from the cell sizes alone, with $m(\alpha/K)\le K$. Under the assumptions of Theorem~\ref{thm:cert}, the probability that some cell with $\bar p_c\le\tau$ has $k_c\ge k^*(n_c,\tau,\alpha/K)$ is at most $\alpha$, simultaneously for every $\tau\in[\tau_0,1)$ and every rule by which schemas are chosen after seeing the target.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda=\alpha/K$. A cell that is not testable has $k^*(n_c,\tau_0,\lambda)>n_c$. Since $k^*$ is non-decreasing in $\tau$, it has $k^*(n_c,\tau,\lambda)>n_c\ge k_c$ for every $\tau\ge\tau_0$; it is never certified and contributes no error. For a testable cell, Steps~1 and~2 of Theorem~\ref{thm:cert} give one event of probability at most $\lambda$ that contains every false certification at every floor $\tau\ge\bar p_c$. A union bound over the $m(\lambda)\le K$ testable cells gives at most $m(\lambda)\,\alpha/K\le\alpha$. The testable set and $K$ depend only on the cell sizes, $\tau_0$ and $\alpha$.
+\end{proof}
+
+\section{Power of the certificate}\label{app:power}
+
+Figure~\ref{fig:power} and Table~\ref{tab:n80} give the probability of certification discussed in Section~\ref{sec:price} of the article.
+
+\begin{figure}[tbp]\centering
+\input{fig_certificate_power}
+\caption{Probability that a cell of $n$ rows with per-row target probability $p$ is certified at $\alpha=0.05$, for the family sizes of \ds{titanic} ($T=3\,102$) and \ds{chess} ($T=303\,620$). Homogeneous rows.}\label{fig:power}
+\end{figure}
+
+\begin{table}[tbp]\centering\small
+\caption{$n_{80}$, the cell size at which the probability of certification reaches $0.8$, for $p=\tau+0.05$ and $p=1$; last column: $n_{\min}$ from Table~\ref{tab:nmin} (pure / $\tau+0.05$).}\label{tab:n80}
+\input{tables/certificate_n80}
+\end{table}
+
+\section{Further tables of the article}\label{app:moved}
+
+Table~\ref{tab:maxd} belongs to the paragraph on the maximum number of columns and Table~\ref{tab:large} to the paragraph on the two large recorded tables (both in Section~\ref{sec:reach} of the article). Tables~\ref{tab:gridfloors} and~\ref{tab:gridcert} belong to the fixed grid of floors and Table~\ref{tab:purity32} to the held-out comparison (Section~\ref{sec:onepartition} of the article).
+
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{Certified coverage (\%) on all rows when the family is limited to cells of at most $D$ columns, with $T$ recomputed for each $D$: union of all certified cells, no budget, no held-out fold. The ten configurations whose certificate is non-empty at some $D$. ``Proven'': no cell of this many columns or more can be certified. In brackets: coverage at the largest $D$ computed.}\label{tab:maxd}
+\input{tables/max_d}
+\end{table}
+
+\begin{table}[tbp]\centering\small
+\caption{Held-out coverage (\%) at $B=32$ under certified selection on the two large recorded tables ($m=1$, informative configurations). Last column: share of splits in which the held-out union of the partial centres reaches $\tau$.}\label{tab:large}
+\input{tables/large_real_certified_B32}
+\end{table}
+
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Observed-purity selection on one fixed grid of floors, $B=32$. $n$: informative configurations. Marks ($|t|\ge2$) of partial centres (part.) and of the full grid against free disjoint rules (rules): better ($+$), tie ($=$), worse ($-$). Then means over configurations of held-out coverage and net coverage, in points, and of the share of splits whose held-out union reaches $\tau$.}\label{tab:gridfloors}
+\input{tables/grid_floors_B32}
+\end{table}
+
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Certified selection on the same floors, $B=32$, each configuration at its own size floor $m$; columns as in Table~\ref{tab:gridfloors}.}\label{tab:gridcert}
+\input{tables/grid_floors_certified_B32}
+\end{table}
+
+\begin{table}[tbp]\centering\small
+\caption{Held-out coverage (\%) at $B=32$, observed-purity selection. Marks as in Table~\ref{tab:cert32}.}\label{tab:purity32}
+\input{tables/coverage_purity_B32}
+\end{table}
+
+
+\section{Further comparisons with methods that carry no certificate}\label{app:baselines}
+
+These paragraphs continue Section~\ref{sec:baselines} of the article.
+
+\paragraph{CART and the greedy chain.} CART is greedy at the root: on the planted grid design it covers at most 7\,\% where the full grid covers 91\,\%. Its filter under certified selection passes leaves that a certificate over a fixed family would not: on \ds{titanic} at $\tau=0.7$ it scores 51.7 against 34.1 points of coverage, with a held-out union purity of $0.89$ against $0.95$. The greedy schema chain is worse than the exhaustive search in 33 of 109 comparisons under observed-purity selection and in 9 of 53 under certified selection, and never better; on \ds{chess} it never leaves the one-column winner (35\,\% against 84\,\% and 57\,\%).
+
+\paragraph{WRAcc lists: the floor, not the search, defines the task.} With the purity floor applied, a WRAcc-ranked list is the family of free rules in a different order; against partial centres it is a near tie in coverage with lower held-out purity (the union reaches $\tau$ in 71\,\% against 79\,\% of the splits). Without the floor the list covers far more ($0.83$ at $B=32$) with a union that reaches $\tau$ in 16\,\% of the splits, and in none on 18 of the 21 configurations. A tool run out of the box ranks where the target is over-represented; it does not describe where the target lives at a given purity.
+
+\paragraph{Net coverage and the size floor.} Under observed-purity selection the freer a description is, the more of its training coverage consists of fragments that do not survive the held-out fold: mean net coverage is $0.16$ for the full grid and for partial centres, $0.13$ for disjoint rules and CART, and $0.05$ for overlapping rules. Under certified selection the grid and rule methods are level ($0.22$--$0.23$). This is an effect of selection discipline, not of the grid: with $m=20$ the three disjoint methods are within a few points of each other on every table (Online Resource~1, Section~S2). The stability of the selected rows across splits does not separate the methods (median Jaccard $0.82$--$0.92$).
+
+\section{Notation and the budget figure}\label{app:notation}
+
+Table~\ref{tab:notation} collects the terms of the article. Figure~\ref{fig:budget} belongs to the held-out comparison under a budget (Section~\ref{sec:onepartition} of the article).
+
+\begin{table}[tbp]\centering\small
+\caption{Terms and notation.}\label{tab:notation}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}}
+\toprule
+term & meaning\\
+\midrule
+free rule & a conjunction of at most $D$ conditions $\textit{column}=\textit{value}$\\
+schema $S$ & a set of at most $D$ columns\\
+grid $G(S)$ & the partition of the rows by the joint value of the columns in $S$\\
+cell $c$ & one block of a grid, with $n_c$ rows and $k_c$ positives\\
+purity & $k_c/n_c$\\
+centre & a cell that is selected: under \emph{observed-purity selection}, $n_c\ge m$ and $k_c/n_c\ge\tau$; under \emph{certified selection}, $k_c\ge k^*(n_c,\tau,\alpha/T)$ (Section~\ref{sec:certificate})\\
+partial centre & a centre of a sub-grid $G(S')$, $S'\subseteq S$ (Definition~\ref{def:partial})\\
+coverage & the share of the $P$ positives that lie in the selected groups\\
+net coverage & $(k-\frac{\tau}{1-\tau}(n-k))/P$ for a union of $n$ rows with $k$ positives\\
+budget $B$ & the maximum number of conditions a description may spend\\
+configuration & one (table, target value, $\tau$, $m$) setting of the experiments\\
+comparison & one (configuration, budget) pair on which two methods are compared\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{fig_budget_crop.pdf}
+\caption{Held-out coverage against the condition budget on four tables (mean $\pm$ Nadeau--Bengio standard error over splits). Partial centres follow free disjoint rules where the full grid stalls; \ds{connect\_4} is the table where one schema cannot hold what forty-two columns offer.}\label{fig:budget}
+\end{figure}
 
 \end{document}

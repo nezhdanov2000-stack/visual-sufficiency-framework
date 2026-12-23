@@ -2,6 +2,18 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 The paper in the Springer Nature class: 28 pages, the limit is 25
+
+Template: `springer-nature-latex-template-2024-12.zip` from the project files (SHA-256 812e76dc...3ecae checked). `experiments/make_submission.py` derives `paper/submission/` from `paper/main_readable.tex`: class `sn-jnl` with options `pdflatex,sn-basic,Numbered` (numbered citations in square brackets, DOIs printed as https://doi.org/ links), flat folder, tables as `tab_*.tex`, figures as `Fig1.pdf`..., a "Statements and Declarations" block. The single source stays `main_readable.tex`, which `check_numbers.py` reads together with the Online Resource (126 found, 0 missing).
+
+Declarations: Gleb said on 2026-12-23 that there is no university support and no competing interest; the paper now says "No funding was received" and "no competing interests". The co-author has to confirm both in the final version. Still open, printed in red in the PDF: corresponding e-mail, Zenodo DOI, author contributions. ORCIDs are optional and absent.
+
+Moved to Online Resource 1 in two further rounds, text kept verbatim: Tarone's proposition and proof; the power figure and the n80 table; the max-D table; the table of the two large recorded tables; the two tables of the fixed grid of floors; the observed-purity coverage table; the notation table; the coverage-against-budget figure; the paragraphs on CART and the greedy chain, on WRAcc lists and on net coverage and the size floor (replaced in the article by a three-line summary). The abstract and the Introduction were not touched.
+
+Page counts measured today: article class 23 pages; Springer class 28 pages, of which the references take 3; Online Resource 9 pages. The Springer page holds about a fifth less text than the article-class page.
+
+Not done: three more pages must go to reach 25 in the Springer class, and what is left is content (the datasets table, the example figure, parts of Related work, of the validity experiments and of Limitations). Three tables are wider than the Springer text block (n_min, counts, across-table tests). Captions still end with a full stop; the journal asks for none. Whether the 25 pages are counted in the journal's class is an assumption. The Russian version has the declarations but not the moves.
+
 ## 2026-12-23 Page limit of the journal: appendices moved to Online Resource 1
 
 Source: the Linux thread's summary of the journal's submission guidelines (read from the desktop; the page text itself was not seen in this thread): 25 pages including references, tables and figures; supplementary files allowed as "Online Resource"; numbered citations; a "Statements and Declarations" block; LaTeX sources without subfolders.
