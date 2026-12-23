@@ -2,6 +2,37 @@
 
 Dated entries: conclusion, then what was not verified. Newest first.
 
+## 2026-12-23 Result: optimal tree and SSD++ on the fixed grid, three small tables
+
+Computed today in a cloud container (4 cores, 13 minutes of wall time for all 76 jobs, 0 failed), setup of the entry below. Held-out means at B=32, in points, written as partial centres / optimal tree / SSD++. No paired test was run on these rows yet.
+
+| table | tau | m | coverage | net coverage |
+|---|---|---|---|---|
+| mlc_churn | 0.7 | 1 | 29.4 / 39.0 / 37.7 | 12.3 / 17.6 / 15.1 |
+| mlc_churn | 0.7 | 20 | 24.6 / 37.5 / 35.5 | 9.5 / 17.5 / 13.0 |
+| mlc_churn | 0.9 | 1 | 18.0 / 14.1 / 15.9 | -4.1 / -5.7 / 0.2 |
+| mlc_churn | 0.9 | 20 | 14.0 / 14.2 / 14.0 | 5.5 / 4.5 / 2.6 |
+| wa_churn | 0.7 | 1 | 33.4 / 26.2 / 26.0 | -0.6 / 5.8 / 4.6 |
+| wa_churn | 0.7 | 20 | 33.4 / 26.3 / 26.0 | -0.4 / 6.0 / 4.6 |
+| wa_churn | 0.9 | 1 | 3.4 / 2.9 / 0.9 | -3.6 / -7.3 / -1.7 |
+| wa_churn | 0.9 | 20 | 2.9 / 2.3 / 0.9 | -2.9 / -1.8 / -1.7 |
+| credit | 0.7 | 1 | 26.6 / 18.8 / 17.3 | 1.3 / 1.8 / 2.7 |
+| credit | 0.7 | 20 | 23.8 / 18.6 / 17.3 | 1.7 / 2.2 / 2.7 |
+| credit | 0.9 | 1 | 8.4 / 6.4 / 3.4 | -12.8 / -16.3 / -7.3 |
+| credit | 0.9 | 20 | 5.1 / 4.8 / 3.4 | -9.9 / -7.9 / -7.3 |
+
+Certified selection: one informative configuration of six (mlc_churn, tau=0.7): coverage 8.6 / 11.7 / 2.4, net 6.8 / 9.9 / 1.6. The other five certify nothing for any method.
+
+Conclusions:
+
+- The hand-set-floor picture holds at tau=0.7 on all three tables: the optimal tree and SSD++ are ahead on net coverage in 6 of 6 configurations each; on coverage partial centres are ahead on wa_churn and credit and behind on mlc_churn, as in the main study.
+- At tau=0.9 it does not hold uniformly: partial centres have higher net coverage than the optimal tree in 4 of 6 configurations and than SSD++ in 1 of 6. Most net coverages there are negative, so every method breaks its floor on held-out rows; this is a statement about tau=0.9 on small tables, not a win.
+- No fit came near the 600 s limit (the slowest job, 25 splits, took 150 s).
+- The committed rows of `compare_grid_certified_{mlc_churn,wa_churn,credit}.csv` are unchanged (0 of 324 differ); the two methods were added. `compare_grid_{mlc_churn,wa_churn,credit}.csv` are new files. `pairwise_grid*.csv` and the paper text were not touched: the sentence in Section 6.3 stays until the full run.
+- Correction to the entry below: the planning option is `--stages`, not `--stage`.
+
+Not done: the other 16 (table, target) pairs. Estimates of `run_jobs.py status` for the two stages, both plans: small and medium tables about 7 core-hours; adult, chess_krkp and splice about 110 core-hours; connect_4 about 215 core-hours. The estimates are rough; SSD++ on adult took up to 15 h per split in the main study.
+
 ## 2026-12-23 Pre-registration: optimal tree and SSD++ on the fixed grid of floors, small tables first
 
 Fixed before the run (this commit precedes any result):
