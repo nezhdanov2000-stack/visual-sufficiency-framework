@@ -283,6 +283,28 @@ The comparisons with the optimal tree, SSD++ and the WRAcc lists on the fixed gr
 
 \paragraph{Why a disjoint baseline is needed.} Each overlapping rule is at purity at least $\tau$ on the training rows, but their union is not, because the rules overlap on the rows that carry the target and not on the others. Under observed-purity selection the held-out union of overlapping rules reaches $\tau$ in 60\,\% of the splits, against 77--79\,\% for the disjoint methods (Table~\ref{tab:counts}). Comparing coverage between an overlapping and a disjoint method compares different constraints.
 
+\paragraph{The certified losses on \ds{connect\_4} (Section~6.3 of the article).} For the target \ds{win} at $\tau=0.9$ and $B=32$, partial centres cover 27\,\% against 34\,\% for disjoint rules; for \ds{loss} at $\tau=0.7$, 6\,\% against 12\,\%.
+
+\paragraph{The sixth certified loss and \ds{chess} (Section~6.3 of the article).} The sixth loss is \ds{nursery} (priority) at $B=32$: 61 against 67 points. On \ds{chess}, with 36 columns, partial centres and disjoint rules tie at 81\,\% where the full grid has 57\,\%.
+
+\paragraph{Untestable pairs in the Holm family (Section~6.3 of the article).} If the three untestable pairs are counted in the Holm family as well, the coverage difference is no longer significant ($0.14$) and the net-coverage difference stays significant ($0.020$).
+
+\paragraph{Where the optimal tree gains and loses coverage (Section~6.4 of the article).} Where the tree loses coverage it loses it for one reason, a single partition of the rows: on \ds{attrition}, \ds{credit} and \ds{wa\_churn} partial centres cover 5--12 points more, while on \ds{chess} and \ds{mlc\_churn} the tree covers 4--13 more.
+
+\paragraph{SSD++ on \ds{splice} (Section~6.4 of the article).} On \ds{splice} it covers 19\,\% where every grid and rule method covers 4--5\,\%.
+
+\paragraph{Pairs left out of the Holm family (Section~5.4 of the article).} A pair compared on $n$ tables cannot reach an exact $p$ below $2^{1-n}$; pairs on five tables or fewer can never be rejected and are left out of the Holm family without loss of control (Tarone 1990). This rule reads only $n$, never the differences.
+
+\paragraph{Why a union bound and not a permutation test (Section~4.3 of the article).} Holm's step-down is valid and never weaker, but under it a cell has no threshold of its own and the simultaneity over $\tau$ is lost; product-type bounds do not apply to overlapping cells (Online Resource~1, Section~S12). A permutation of the target tests independence, not $\bar p_c\le\tau$: Section~S12 shows a cell of purity $0.85$ that a Westfall--Young procedure flags at any floor.
+
+\paragraph{Tarone's reduction (Section~4.3 of the article).} Proposition~S1 in Online Resource~1 (Section~S7) states and proves what this keeps and what it loses. Its gain is small, because it enters the threshold only logarithmically (on \ds{titanic} at $\tau=0.9$ the smallest certifiable pure cell falls from 105 rows to 84), and it gives up the floors below a fixed $\tau_0$; we report it next to the family bound but do not use it by default (Section~S12).
+
+\paragraph{A fifth column (Section~6.2 of the article).} A fifth column helps on one generated table, \ds{nursery} (priority), by 7.9 points.
+
+\paragraph{The planted designs under certified selection (Section~6.3 of the article).} Under certified selection both disjoint methods stop at 83\,\% against 90\,\% for overlapping rules, the price of disjointness. On the \emph{grid} and \emph{xor} designs partial centres cover exactly what the full grid covers.
+
+\paragraph{The planted designs (Section~5.1 of the article).} six columns of three levels, the target probability $0.97$ inside the planted region and $0.03$ outside, each design at $N=2\,000$ and $N=20\,000$: \emph{grid} (two 2-condition cells on the same two columns), \emph{two rules} (two 2-condition rules on disjoint column pairs) and \emph{xor} (two-level columns; probability $0.95$ when the first two columns differ and $0.05$ otherwise). The full grid, partial centres, overlapping and disjoint free rules, the greedy chain and CART were run on them.
+
 \paragraph{Tables left out (Section~5.1 of the article).} Three high-dimensional expression tables are excluded: exhaustive search would need a feature pre-filter, which would enter the family and break Theorem~1.
 
 \paragraph{The permutation design (Section~6.1 of the article).} On a design with a cell of purity $0.85$, a Westfall--Young procedure flags that cell in every run; at $\tau=0.9$ the certificate never certifies it, which is correct.

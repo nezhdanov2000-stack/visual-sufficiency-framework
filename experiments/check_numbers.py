@@ -448,7 +448,7 @@ def run(tex_path: Path) -> int:
         return next(r for r in cert32 if r["dataset"] == ds and r["positive"] == pos)
     cw32, cl32 = c32row("connect_4", "win"), c32row("connect_4", "loss")
     ck.expect("connect_4: win", rf"partial centres cover {pct(float(cw32['cov_partial']))}\\,\\% against {pct(float(cw32['cov_rules_disjoint']))}\\,\\% for disjoint rules")
-    ck.expect("connect_4: loss", rf"{pct(float(cl32['cov_partial']))}\\,\\% against {pct(float(cl32['cov_rules_disjoint']))}\\,\\%\. Forty-two columns")
+    ck.expect("connect_4: loss", rf"{pct(float(cl32['cov_partial']))}\\,\\% against {pct(float(cl32['cov_rules_disjoint']))}\\,\\%\.")
     others = [r for r in lost_c if r["dataset"] != "connect_4"]
     if len(others) == 1 and others[0]["dataset"] == "nursery":
         o = others[0]
