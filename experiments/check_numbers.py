@@ -764,8 +764,16 @@ def run(tex_path: Path) -> int:
         labels = ("tables", "tree coverage and net", "tree certified", "ssdpp", "wracc lists")
         for label, sentence in zip(labels, english.split(". ")):
             ck.expect(f"grid tree, SSD++, WRAcc: {label}", re.escape(sentence.rstrip(".")).replace(r"\ ", " "))
-        ck.expect("grid tree: limitation", rf"on {read_csv(gpath)[0]['tables']} tables, those with the optimal tree, "
-                  rf"SSD\+\+ and the WRAcc lists")
+        ck.expect("grid tree: limitation", r"confirms the comparison of grid and rule methods and those with the optimal "
+                  r"tree, SSD\+\+ and the WRAcc lists")
+        c4 = [[float(r["tree_opt_timeouts"]) for r in rows if r["dataset"] == "connect_4" and r["budget"] == "32"]
+              for rows in (gr, cg)]
+        others = [float(r["tree_opt_timeouts"] or 0) for rows in (gr, cg) for r in rows if r["dataset"] != "connect_4"]
+        if c4[0] and c4[1] and max(others) == 0:
+            ck.expect("grid tree: time limit on connect_4",
+                      rf"reached the ten-minute limit on {pct(mean(c4[0]))}\\,\\% of the splits under observed-purity "
+                      rf"selection and on {pct(mean(c4[1]))}\\,\\% under certified selection")
+            ck.expect("grid tree: no limit elsewhere", r"On the other 16 tables no fit reached the limit")
 
     return ck.report()
 

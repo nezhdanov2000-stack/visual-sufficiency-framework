@@ -215,3 +215,11 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 - The count of comparisons under observed-purity selection on the fixed grid is now 375, not 373: two (configuration, budget) pairs became informative once the WRAcc lists were in the files. Wins and losses did not change.
 - The sentences of Section 6.3 are written by `grid_tree_summary.py --sentences` and checked by `check_numbers.py`. The roadmap sentence at the start of Results was removed from the English article to stay at 25 pages.
 - Not verified: the three remaining tables.
+
+## 2026-12-24 Result: every table on the fixed grid of floors for the optimal tree, SSD++ and the WRAcc lists
+
+- adult, chess_krkp and connect_4 were computed on the Linux desktop (runs/grid-small-medium, head 667296c; splice 270, adult 180, chess_krkp 270, connect_4 180 jobs, none failed; one connect_4 WRAcc job was killed for memory and repeated with the same settings). All 17 tables are now complete.
+- At B = 32 (`experiments/grid_tree_summary.py`, Table S15): partial centres cover more than the optimal tree on 51 of 73 informative configurations under observed-purity selection (less on 18); the tree leads in net coverage on 32 of 37 at tau = 0.7 and 19 of 36 at 0.9; under certified selection the tree covers more on 9 of 19 and partial centres on 8. SSD++ covers less than partial centres on 55 of 71 (purity) and 16 of 18 (certified) and leads in net coverage on 57 of 71. Partial centres cover more than the WRAcc list with the floor on 39 of 73 and less on 34, with higher net coverage on 56; without the floor the list reaches tau in 26 % / 9 % of the splits.
+- Time limit of the optimal tree (600 s, wall-clock, four jobs in parallel on a desktop in use): reached on connect_4 on 78 % of the splits (purity plan) and 70 % (certified plan), on no other table. The trees on connect_4 are the best found, and a rerun may return different ones; this is stated in Section 6.3 and in Online Resource 1, Section S14.
+- The limitation "the comparison with the tree, SSD++ and WRAcc lists is conditional on the hand-set floors" is removed from the paper.
+- Not verified: a rerun of the connect_4 trees on another machine.
