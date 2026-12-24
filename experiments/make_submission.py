@@ -88,7 +88,7 @@ BACK = r"""
 \backmatter
 
 \bmhead{Supplementary information}
-Online Resource 1 (ESM\_1.pdf) contains the description of the interactive tool, the ablations of the capacity rule and the size floor, the comparison of the greedy packings with the exact optimum, the computational cost, the method comparisons on the two large recorded tables, the per-configuration tables, Tarone's reduction with its proof, the power of the certificate, the dataset table, further text and tables of the article, a level-weighted variant of the certificate, and the optimal tree and SSD++ on the fixed grid of floors.
+Online Resource 1 (ESM\_1.pdf) contains the description of the interactive tool, the ablations of the capacity rule and the size floor, the comparison of the greedy packings with the exact optimum, the computational cost, the method comparisons on the two large recorded tables, the per-configuration tables, Tarone's reduction with its proof, the power of the certificate, the dataset table, further text and tables of the article, a level-weighted variant of the certificate, the optimal tree, SSD++ and the WRAcc lists on the fixed grid of floors, a per-rule held-out check, and trees and rule lists certified by a holdout split.
 
 \section*{Statements and Declarations}
 

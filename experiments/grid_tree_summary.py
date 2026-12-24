@@ -152,27 +152,26 @@ def sentences(rows: List[Dict[str, object]]) -> Tuple[str, str]:
                      "(Online Resource~1, Section~S14). ")
         ru_tables = ("Оптимальное дерево, SSD++ и списки WRAcc повторены на фиксированной сетке на всех таблицах "
                      "(приложение~\\ref{app:gridtree}). ")
+    v["tn"] = tot("tree_opt", "purity", "net_tree_higher")
+    v["cp"] = tot("tree_opt", "certified", "coverage_partial_higher")
+    v["wmax"] = max(v["r7"], v["r9"])
     en = en_tables + (
-        "Under observed-purity selection partial centres cover more than the tree on {tc} of the {ti} informative "
-        "configurations and less on {tl}; in net coverage the tree is ahead on {n7} of {i7} configurations at "
-        "$\\tau=0.7$ and on {n9} of {i9} at $\\tau=0.9$. Under certified selection, where the tree's threshold "
-        "is only a filter, the tree covers more on {cc} of the {ci} informative configurations. SSD++ covers less than "
-        "partial centres on {sc} of {si} informative configurations under observed-purity selection and on {scc} of "
-        "{sci} under certified selection, and it keeps its lead in net coverage without the certificate ({sn} of {si}). "
-        "A WRAcc-ranked list with the floor applied covers more than partial centres on {wm} of {wi} configurations "
-        "and less on {wl}, and partial centres have the higher net coverage on {wn}; without the floor the union of "
-        "the list reaches $\\tau$ in {r7}\\,\\% of the splits at $\\tau=0.7$ and in {r9}\\,\\% at $\\tau=0.9$."
+        "Without the certificate partial centres cover more than the tree on {tc} of the {ti} informative "
+        "configurations and more than SSD++ on {sc} of {si}, while both keep their lead in net coverage (the tree on "
+        "{tn} of {ti}, SSD++ on {sn} of {si}). Under certified selection, where the threshold is only a filter for "
+        "these two methods, partial centres cover more than SSD++ on {scc} of {sci} configurations and are level with "
+        "the tree ({cp} against {cc} of {ci}; on \\ds{{connect\\_4}} the tree is the best found within the time limit). A WRAcc-ranked list with the floor applied is close in coverage (ahead "
+        "on {wm} of {wi} configurations, behind on {wl}) and lower in net coverage on {wn}; without the floor its "
+        "union reaches $\\tau$ in at most {wmax}\\,\\% of the splits."
     ).format(**v)
     ru = ru_tables + (
-        "При отборе по наблюдаемой чистоте частичные центры покрывают больше дерева на {tc} из {ti} информативных "
-        "конфигураций и меньше на {tl}; по чистому покрытию дерево впереди на {n7} из {i7} конфигураций при "
-        "$\\tau=0{{,}}7$ и на {n9} из {i9} при $\\tau=0{{,}}9$. При сертифицированном отборе, где порог для "
-        "дерева~--- лишь фильтр, дерево покрывает больше на {cc} из {ci} информативных конфигураций. SSD++ покрывает "
-        "меньше частичных центров на {sc} из {si} информативных конфигураций при отборе по наблюдаемой чистоте и на "
-        "{scc} из {sci} при сертифицированном отборе и сохраняет преимущество по чистому покрытию без сертификата "
-        "({sn} из {si}). Список по WRAcc с применённым порогом покрывает больше частичных центров на {wm} из {wi} "
-        "конфигураций и меньше на {wl}, а чистое покрытие выше у частичных центров на {wn}; без порога объединение "
-        "списка достигает $\\tau$ в {r7}\\,\\% разбиений при $\\tau=0{{,}}7$ и в {r9}\\,\\% при $\\tau=0{{,}}9$."
+        "Без сертификата частичные центры покрывают больше дерева на {tc} из {ti} информативных конфигураций и больше "
+        "SSD++ на {sc} из {si}, а оба метода сохраняют преимущество по чистому покрытию (дерево на {tn} из {ti}, "
+        "SSD++ на {sn} из {si}). При сертифицированном отборе, где порог для этих двух методов~--- лишь фильтр, "
+        "частичные центры покрывают больше SSD++ на {scc} из {sci} конфигураций и идут вровень с деревом ({cp} "
+        "против {cc} из {ci}; на \\ds{{connect\\_4}} дерево~--- лучшее найденное за отведённое время). Список по WRAcc с применённым порогом близок по покрытию (впереди на {wm} из {wi} "
+        "конфигураций, позади на {wl}) и ниже по чистому покрытию на {wn}; без порога его объединение достигает "
+        "$\\tau$ не более чем в {wmax}\\,\\% разбиений."
     ).format(**v)
     return en, ru
 

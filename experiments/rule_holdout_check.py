@@ -53,6 +53,9 @@ from vsf.free_rules import Candidate, certification_threshold, rule_candidates  
 
 RESULTS = Path(__file__).resolve().parent / "results"
 OUT_CSV = RESULTS / "rule_holdout_check.csv"
+TABLE = Path(__file__).resolve().parents[1] / "paper" / "tables" / "rule_holdout.tex"
+LIST_NAMES: Dict[str, str] = {"purity": "observed purity", "per_rule": "per-rule test at 0.05",
+                              "family": "family certificate"}
 #: The observational tables of the study on which the certificate is non-empty at the study floor.
 TABLES: Tuple[str, ...] = ("titanic", "adult", "hmda")
 LISTS: Tuple[str, ...] = ("purity", "per_rule", "family")
@@ -146,10 +149,30 @@ def run_config(cfg: Config) -> List[Dict[str, object]]:
     return rows
 
 
+def table(rows: Sequence[Dict[str, object]]) -> str:
+    """LaTeX table of the stored rows, one line per (table, list)."""
+    lines = [r"\begin{tabular}{lllrrrrr}", r"\toprule",
+             r"dataset & $\tau$ & list & rules per split & with held-out rows & below $\tau$ (\%) & "
+             r"below $\tau$, $\ge 10$ rows (\%) & pooled share\\", r"\midrule"]
+    for r in sorted(rows, key=lambda x: (TABLES.index(str(x["dataset"])), LISTS.index(str(x["list"])))):
+        def pct(text: object) -> str:
+            return "--" if str(text) == "" else f"{100 * float(str(text)):.1f}"
+        lines.append(f"{r['dataset']} & {r['tau']} & {LIST_NAMES[str(r['list'])]} & "
+                     f"{float(str(r['rules_per_split'])):.0f} & {r['rules_with_held_out']} & {pct(r['share_below_tau'])} & "
+                     f"{pct(r['share_below_tau_min_held_out'])} & {float(str(r['pooled_held_out_share'])):.2f}\\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", default=",".join(TABLES), help="comma-separated dataset names")
+    ap.add_argument("--table", action="store_true", help="only rewrite the LaTeX table from the stored results")
     args = ap.parse_args()
+    if args.table:
+        with OUT_CSV.open(newline="", encoding="utf-8") as fh:
+            TABLE.write_text(table(list(csv.DictReader(fh))), encoding="utf-8")
+        return 0
     wanted = [d.strip() for d in args.only.split(",") if d.strip()]
     done: List[Dict[str, object]] = []
     if OUT_CSV.exists():
@@ -166,6 +189,7 @@ def main() -> int:
         writer = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(done)
+    TABLE.write_text(table(done), encoding="utf-8")
     return 0
 
 

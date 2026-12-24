@@ -226,7 +226,7 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 
 ## 2026-12-24 Version sent for proofreading
 
-- The PDFs built from commit 9230dc5 were sent to the co-author for proofreading. That commit is kept as tag `proofread-2026-12-24` and as branch `journal/jiis`. Changes after it: `git log proofread-2026-12-24..claude/project-thread-pwy9bx` and `git diff proofread-2026-12-24 -- paper/main_readable.tex`.
+- The PDFs built from commit 9230dc5 were sent to the co-author for proofreading. That commit is kept as branch `journal/jiis` (a tag could not be pushed from the cloud thread). Changes after it: `git log origin/journal/jiis..claude/project-thread-pwy9bx` and `git diff origin/journal/jiis -- paper/main_readable.tex`.
 
 ## 2026-12-24 Pre-registration: per-rule held-out check (before the run)
 
@@ -235,3 +235,10 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 - Lists, nested: observed purity >= tau; per-rule test at alpha with no correction; family certificate at alpha / T (T on the training fold).
 - Reported whatever the outcome, per table and list: rules per split, share of rules below tau on held-out rows (rules with at least one held-out row, and rules with at least 10), pooled held-out share. Nothing is tuned after the run; the threshold of 10 held-out rows is fixed here.
 - Stated with the result: a held-out share is a check, not a test; a rule just above tau falls below it on a fold about half the time.
+
+## 2026-12-24 Result: per-rule held-out check, and trees and rule lists certified by a holdout split
+
+- Per-rule held-out check (`experiments/rule_holdout_check.py`, pre-registered above; titanic, adult, hmda). Share of rules below tau on held-out rows: observed purity 22 %, 24 %, 40 %; per-rule test at 0.05 without correction 6 %, 9 %, 19 %; family certificate 0 of 332, 14 of 4 707 (0.3 %), 0 of 151. The certified lists are small (13, 471, 6 rules per fold against 907, 4 906, 235). In the paper: Section 6.1 and Online Resource 1, Section S15 (Table S16).
+- Split-certified competitors (`experiments/split_methods_summary.py`, stored results of the "split" selection, no new run): on the ten configurations with a non-empty family certificate, partial centres under the family certificate cover more than the split-certified optimal tree on 7 and less on 3, more than split-certified SSD++ on 6 and less on 3 (means 40 against 37 and 37 points). The tree and SSD++ keep the higher net coverage (0.30, 0.34 against 0.28). In the paper: Section 6.2 and Online Resource 1, Section S16 (Table S17).
+- Text after the mock review: novelty sentence in Related work; a bullet "It keeps what holds up" in the Discussion (net coverage against free disjoint rules, 16 of 19 tables, Holm p = 0.010, already in Table 4); fixed-grid paragraph shortened. To stay at 25 pages these sentences moved word for word to Online Resource 1, Section S12: the floors at which the certificate becomes empty, two bullets on what governs the share, the limits of the two large tables, the maximum D on adult, the permutation design, the excluded expression tables.
+- Not verified: the check on tables other than the three; no reading study exists, so the case for one partition still rests on compactness and net coverage.

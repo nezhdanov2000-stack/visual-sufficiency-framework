@@ -38,6 +38,7 @@
 \normalsize Stamford International University, Bangkok, Thailand}
 \date{}
 
+\emergencystretch=2em
 \begin{document}
 \maketitle
 
@@ -282,6 +283,20 @@ The comparisons with the optimal tree, SSD++ and the WRAcc lists on the fixed gr
 
 \paragraph{Why a disjoint baseline is needed.} Each overlapping rule is at purity at least $\tau$ on the training rows, but their union is not, because the rules overlap on the rows that carry the target and not on the others. Under observed-purity selection the held-out union of overlapping rules reaches $\tau$ in 60\,\% of the splits, against 77--79\,\% for the disjoint methods (Table~\ref{tab:counts}). Comparing coverage between an overlapping and a disjoint method compares different constraints.
 
+\paragraph{Tables left out (Section~5.1 of the article).} Three high-dimensional expression tables are excluded: exhaustive search would need a feature pre-filter, which would enter the family and break Theorem~1.
+
+\paragraph{The permutation design (Section~6.1 of the article).} On a design with a cell of purity $0.85$, a Westfall--Young procedure flags that cell in every run; at $\tau=0.9$ the certificate never certifies it, which is correct.
+
+\paragraph{Limits of the two large tables, and the maximum $D$ on \ds{adult} (Section~6.2 of the article).} Two limits apply: \ds{shuttle} is an easy table on which every method covers 74--100\,\%, and on \ds{fars} at $\tau=0.9$ the certificate holds only 8.8--9.3\,\% of the fatal class. On \ds{adult} coverage peaks at $D=4$ (51.8\,\%) and falls to 48.6\,\% with all twelve columns.
+
+\paragraph{The floor at which the certificate becomes empty (Section~6.2 of the article).} The floor at which it becomes empty is a property of the table: $0.95$ or above on \ds{mushroom}, \ds{chess}, both \ds{nursery} targets and \ds{connect\_4} (win); $0.80$--$0.90$ on \ds{connect\_4} (loss), \ds{adult}, \ds{breast\_cancer\_wisconsin}, \ds{titanic} and \ds{thyroid\_recurrence}; $0.60$--$0.75$ on \ds{mlc\_churn}, \ds{splice}, \ds{wa\_churn}, \ds{credit} and \ds{hmda}.
+
+\paragraph{What governs the share one partition holds (Section~6.3 of the article).}
+\begin{itemize}
+\item The share falls as the floor rises: its median is 91\,\% for $\tau\le0.7$ and 87\,\% above.
+\item The share is governed by the number of columns of the schema: the median is 0 with one column, 64\,\% with two, 86\,\% with three, and the full schema adds 3.6 points more.
+\end{itemize}
+
 \section{A level-weighted certificate}\label{app:weighted}
 
 The certificate of the article tests each of the $T$ distinct row sets at $\alpha/T$. A union bound does not need equal shares: any shares that sum to $\alpha$ and are fixed without the target keep the guarantee, by the proof of Theorem~\ref{thm:cert} with $\alpha/T$ replaced by the share of the cell, and the guarantee stays simultaneous in $\tau$. We tried one such rule. It was fixed and recorded in the repository before its first run, and no other weighting was tried: a row set whose shortest description has $l$ columns is tested at $\alpha/(L\,T_l)$, where $T_l$ is the number of distinct row sets of that length and $L$ the number of lengths that occur. Short rules are few, so they receive a much larger share than $\alpha/T$; a four-column cell pays at most a factor $L$.
@@ -297,6 +312,28 @@ The optimal tree of the article (DL8.5, depth at most four, class weights $1:\ta
 \begin{table}[h]\centering\footnotesize
 \caption{Partial centres against the optimal tree, SSD++ and the WRAcc lists on the fixed grid of floors, $B=32$, 17 tables. $n$: configurations. ``Higher'': informative configurations on which partial centres / the other method have the higher held-out value. ``Mean'': means over the informative configurations, partial centres / other method. ``Reaches $\tau$'': mean share of splits whose held-out union reaches the floor.}\label{tab:gridtree}
 \resizebox{\textwidth}{!}{\input{tables/grid_tree}}
+\end{table}
+
+\section{What the certificate changes in a list of rules}\label{app:rulecheck}
+
+This check was fixed before it was run. On the three observational tables of the study where the certificate is non-empty at the study floor (\ds{titanic}, \ds{adult}, \ds{hmda}), with the folds and settings of the study, every conjunction of at most four conditions that occurs in the training rows of a fold and has at least $m$ of them is put in up to three nested lists: its observed share of the target value is at least $\tau$; it also passes the one-sided test of Theorem~1 at $\alpha=0.05$ on its own, with no correction for the search; it also passes that test at $\alpha/T$, the family certificate. Each rule is then applied to the held-out fold. Table~\ref{tab:rulecheck} gives, pooled over the splits, the share of the rules whose held-out share of the target value is below $\tau$, among the rules with at least one held-out row and among those with at least ten, and the pooled held-out share.
+
+An uncorrected search returns hundreds to thousands of rules per fold, and a fifth to two fifths of them are below the floor on held-out rows. A per-rule test at 0.05 removes most of these and still leaves 6 to 19\,\%. Among the certified rules 14 of 4\,707 are below the floor on \ds{adult} and none on the other two tables. A held-out share is a check, not a test of Theorem~1: a rule whose mean probability is just above $\tau$ falls below $\tau$ on a fold about half the time, so the first two lists would not reach zero even without any chance finding. The certified list is small: 13, 471 and 6 rules per fold against 907, 4\,906 and 235.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Free rules that pass the floor on a training fold, applied to the held-out fold. Three nested lists per table. ``Below $\tau$'': share of the rules whose held-out share of the target value is below the floor, among rules with at least one held-out row and among rules with at least ten. ``Pooled share'': held-out share of the target value over all rules of the list.}\label{tab:rulecheck}
+\resizebox{\textwidth}{!}{\input{tables/rule_holdout}}
+\end{table}
+
+\section{Trees and rule lists certified by a holdout split}\label{app:splitmethods}
+
+Under certified selection the threshold $\alpha/T$ is a certificate for the grid and rule methods and only a filter for the trees and SSD++ (Section~5.3 of the article). The exploratory/holdout split is a valid certificate for every method: one half of the training rows proposes the groups and the other half tests them. Table~\ref{tab:splitmethods} compares, at $B=32$ and on the ten configurations where the family certificate is non-empty, the held-out coverage of partial centres under the family certificate with that of the optimal tree, SSD++ and CART certified by the split (script \texttt{experiments/split\_methods\_summary.py}).
+
+Partial centres under the family certificate cover more than the split-certified optimal tree on 7 configurations and less on 3, more than split-certified SSD++ on 6 and less on 3, and more than split-certified CART on 9. The mean coverage is 40 points against 37, 37 and 27. The tree and SSD++ keep the higher net coverage (0.30 and 0.34 against 0.28), as they do without any certificate, and their held-out union reaches $\tau$ in 90\,\% and 94\,\% of the splits against 98\,\% for partial centres under the family certificate. On two small tables where the family certificate is empty, \ds{thyroid\_recurrence} and \ds{breast\_cancer\_wisconsin}, split-certified SSD++ covers 28 and 12 points, and its held-out union reaches $\tau$ in 36\,\% and 24\,\% of the splits.
+
+\begin{table}[h]\centering\small
+\caption{Held-out coverage (\%) at $B=32$ on the configurations where the family certificate is non-empty: partial centres under the family certificate, and the optimal tree, SSD++ and CART certified by the holdout split.}\label{tab:splitmethods}
+\input{tables/split_methods}
 \end{table}
 
 \end{document}

@@ -761,7 +761,7 @@ def run(tex_path: Path) -> int:
         import grid_tree_summary  # noqa: E402  (same folder; the sentences are written from the summary rows)
 
         english, _ = grid_tree_summary.sentences(read_csv(gpath))  # type: ignore[arg-type]
-        labels = ("tables", "tree coverage and net", "tree certified", "ssdpp", "wracc lists")
+        labels = ("tables", "without the certificate", "certified", "wracc lists")
         for label, sentence in zip(labels, english.split(". ")):
             ck.expect(f"grid tree, SSD++, WRAcc: {label}", re.escape(sentence.rstrip(".")).replace(r"\ ", " "))
         ck.expect("grid tree: limitation", r"confirms the comparison of grid and rule methods and those with the optimal "
@@ -774,6 +774,42 @@ def run(tex_path: Path) -> int:
                       rf"reached the ten-minute limit on {pct(mean(c4[0]))}\\,\\% of the splits under observed-purity "
                       rf"selection and on {pct(mean(c4[1]))}\\,\\% under certified selection")
             ck.expect("grid tree: no limit elsewhere", r"On the other 16 tables no fit reached the limit")
+
+    # --- per-rule held-out check (Section 6.1; Online Resource 1, Section S15) ---
+    rpath = RESULTS / "rule_holdout_check.csv"
+    if rpath.exists():
+        rh = {(r["dataset"], r["list"]): r for r in read_csv(rpath)}
+        order = ("titanic", "adult", "hmda")
+
+        def below(name: str) -> List[str]:
+            return [str(round(100 * float(rh[(d, name)]["share_below_tau"]))) for d in order]
+
+        b = below("purity")
+        ck.expect("rule check: observed purity",
+                  rf"pass by observed purity, {b[0]}\\,\\%, {b[1]}\\,\\% and {b[2]}\\,\\% are below")
+        b = below("per_rule")
+        ck.expect("rule check: per-rule test", rf"each rule on its own, {b[0]}\\,\\%, {b[1]}\\,\\% and {b[2]}\\,\\% are")
+        fam = [rh[(d, "family")] for d in order]
+        if float(fam[0]["share_below_tau"]) == 0 and float(fam[2]["share_below_tau"]) == 0:
+            ck.expect("rule check: certified",
+                      rf"none of {thin(int(fam[0]['rules_with_held_out']))}, "
+                      rf"{100 * float(fam[1]['share_below_tau']):.1f}\\,\\% of {thin(int(fam[1]['rules_with_held_out']))} "
+                      rf"and none of {thin(int(fam[2]['rules_with_held_out']))} are")
+        else:
+            ck.failures.append("rule check: a certified list has rules below the floor on titanic or hmda; rewrite Section 6.1")
+
+    # --- trees and rule lists certified by a holdout split (Section 6.2; Online Resource 1, Section S16) ---
+    spath = RESULTS / "split_methods_summary.csv"
+    if spath.exists():
+        sm = {r["against"]: r for r in read_csv(spath)}
+        to, sd = sm["tree_opt"], sm["ssdpp"]
+        ck.expect("split methods: coverage",
+                  rf"on {to['family_higher']} of the ten configurations and SSD\+\+ on {sd['family_higher']} "
+                  rf"\(means {pct(float(to['coverage_split_other']))} and {pct(float(sd['coverage_split_other']))} "
+                  rf"against {pct(float(to['coverage_family_partial']))} points\)")
+        ck.expect("split methods: net",
+                  rf"higher net coverage \({float(to['net_split_other']):.2f} and {float(sd['net_split_other']):.2f} "
+                  rf"against {float(to['net_family_partial']):.2f}")
 
     return ck.report()
 

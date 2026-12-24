@@ -34,8 +34,8 @@ def test_undefined_shares_are_skipped() -> None:
 def test_sentences_name_the_tables_left_out() -> None:
     english, russian = g.sentences(_rows("adult chess_krkp"))
     assert r"on 3 tables, all but \ds{adult} and \ds{chess}" in english
-    assert "more than the tree on 6 of the 10 informative configurations and less on 4" in english
-    assert r"reaches $\tau$ in 25\,\% of the splits at $\tau=0.7$" in english
+    assert "more than the tree on 6 of the 10 informative configurations and more than SSD++ on 6 of 10" in english
+    assert r"reaches $\tau$ in at most 25\,\% of the splits" in english
     assert r"кроме \ds{adult} и \ds{chess}" in russian
 
 

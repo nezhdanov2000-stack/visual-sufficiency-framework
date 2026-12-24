@@ -1,0 +1,4 @@
+against,configurations,family_higher,equal,split_higher,coverage_family_partial,coverage_split_other,net_family_partial,net_split_other,reaches_tau_family_partial,reaches_tau_split_other
+tree_opt,10,7,0,3,0.4029,0.3739,0.2758,0.3044,0.976,0.896
+ssdpp,10,6,1,3,0.4029,0.368,0.2758,0.3448,0.976,0.936
+tree,10,9,0,1,0.4029,0.2704,0.2758,0.2067,0.976,

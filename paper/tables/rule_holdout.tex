@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+dataset & $\tau$ & list & rules per split & with held-out rows & below $\tau$ (\%) & below $\tau$, $\ge 10$ rows (\%) & pooled share\\
+\midrule
+titanic & 0.7 & observed purity & 907 & 17037 & 22.3 & 26.1 & 0.81\\
+titanic & 0.7 & per-rule test at 0.05 & 183 & 4391 & 5.8 & 4.9 & 0.90\\
+titanic & 0.7 & family certificate & 13 & 332 & 0.0 & 0.0 & 0.97\\
+adult & 0.7 & observed purity & 4906 & 49026 & 24.0 & 20.7 & 0.77\\
+adult & 0.7 & per-rule test at 0.05 & 2376 & 23754 & 8.8 & 7.3 & 0.80\\
+adult & 0.7 & family certificate & 471 & 4707 & 0.3 & 0.3 & 0.85\\
+hmda & 0.5 & observed purity & 235 & 5856 & 39.9 & 44.0 & 0.53\\
+hmda & 0.5 & per-rule test at 0.05 & 42 & 1048 & 18.6 & 22.9 & 0.70\\
+hmda & 0.5 & family certificate & 6 & 151 & 0.0 & 0.0 & 0.86\\
+\bottomrule
+\end{tabular}
