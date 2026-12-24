@@ -223,3 +223,15 @@ Run on Gleb's Linux desktop by the thread there (branch `runs/grid-small-medium`
 - Time limit of the optimal tree (600 s, wall-clock, four jobs in parallel on a desktop in use): reached on connect_4 on 78 % of the splits (purity plan) and 70 % (certified plan), on no other table. The trees on connect_4 are the best found, and a rerun may return different ones; this is stated in Section 6.3 and in Online Resource 1, Section S14.
 - The limitation "the comparison with the tree, SSD++ and WRAcc lists is conditional on the hand-set floors" is removed from the paper.
 - Not verified: a rerun of the connect_4 trees on another machine.
+
+## 2026-12-24 Version sent for proofreading
+
+- The PDFs built from commit 9230dc5 were sent to the co-author for proofreading. That commit is kept as tag `proofread-2026-12-24` and as branch `journal/jiis`. Changes after it: `git log proofread-2026-12-24..claude/project-thread-pwy9bx` and `git diff proofread-2026-12-24 -- paper/main_readable.tex`.
+
+## 2026-12-24 Pre-registration: per-rule held-out check (before the run)
+
+- Question (mock review, "where does the guarantee change what is reported"): of the free rules that an uncorrected search returns on a recorded table, how many fall below the floor on held-out rows, and how many of the certified ones do?
+- Script: `experiments/rule_holdout_check.py`. Tables: the three observational tables of the study on which the certificate is non-empty at the study floor, with the study settings: titanic (tau 0.7, m 1), adult (tau 0.7, m 20), hmda (tau 0.5, m 20); max_d and repeats of the study, folds of the study (seed 0), alpha 0.05.
+- Lists, nested: observed purity >= tau; per-rule test at alpha with no correction; family certificate at alpha / T (T on the training fold).
+- Reported whatever the outcome, per table and list: rules per split, share of rules below tau on held-out rows (rules with at least one held-out row, and rules with at least 10), pooled held-out share. Nothing is tuned after the run; the threshold of 10 held-out rows is fixed here.
+- Stated with the result: a held-out share is a check, not a test; a rule just above tau falls below it on a fold about half the time.
